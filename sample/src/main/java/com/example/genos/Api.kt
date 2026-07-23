@@ -1,38 +1,28 @@
-/*
- * Copyright 2020 NY <nyssance@icloud.com>
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     https://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+// SPDX-FileCopyrightText: 2020-2026 NY <nyssance@icloud.com>
+// SPDX-License-Identifier: Apache-2.0
 
 package com.example.genos
 
 import com.example.genos.model.User
-import genos.vendor.retrofit
-import retrofit2.Call
+import com.example.genos.model.UsersResponse
+import genos.Global
+import genos.network.retrofit
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
 
-const val BASE_URL = "https://api.github.com"
-val API: Api = retrofit(BASE_URL).create(Api::class.java)
+private const val BASE_URL = "https://dummyjson.com/"
+val api: Api = retrofit(BASE_URL).create(Api::class.java)
 
 interface Api {
-    @GET("repos/square/retrofit/contributors")
-    fun home(@Query("page") page: Int): Call<List<User>>
+    @GET("users")
+    suspend fun users(@Query("limit") limit: Int, @Query("skip") skip: Int): UsersResponse
 
-    @GET("repos/square/retrofit/contributors")
-    fun userList(@Query("page") page: Int): Call<List<User>>
-
-    @GET("users/{username}")
-    fun userDetail(@Path("username") username: String): Call<User>
+    @GET("users/{id}")
+    suspend fun user(@Path("id") id: Long): User
 }
+
+suspend fun usersOfPage(page: Int): List<User> = api.users(
+    limit = Global.LIST_PAGE_SIZE,
+    skip = (page - Global.LIST_START_PAGE) * Global.LIST_PAGE_SIZE,
+).users

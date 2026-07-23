@@ -1,24 +1,7 @@
-/*
- * Copyright 2020 NY <nyssance@icloud.com>
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     https://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+// SPDX-FileCopyrightText: 2020-2026 NY <nyssance@icloud.com>
+// SPDX-License-Identifier: Apache-2.0
 
 package genos
-
-import com.orhanobut.logger.AndroidLogAdapter
-import com.orhanobut.logger.Logger
-import com.orhanobut.logger.PrettyFormatStrategy
 
 object Global {
     var APP_SCHEME = "genos"
@@ -26,16 +9,8 @@ object Global {
     var AUTH_PREFIX = "Bearer"
     var AUTH_TOKEN = ""
     var LIST_START_PAGE = 1
+    var LIST_PAGE_SIZE = 30
 
-    init {
-        val formatStrategy = PrettyFormatStrategy.newBuilder()
-            .showThreadInfo(false)
-            .methodCount(2)
-            .tag("Genos")
-            .build()
-        Logger.addLogAdapter(AndroidLogAdapter(formatStrategy))
-//        Logger.addLogAdapter(object : AndroidLogAdapter(formatStrategy) {
-//            override fun isLoggable(priority: Int, tag: String?) = BuildConfig.DEBUG
-//        })
-    }
+    /** 任意界面加载遇 401 时回调, app 在此弹登录(对应 Genos 2 的 showLoginUI)。 */
+    var onUnauthorized: () -> Unit = {}
 }

@@ -1,50 +1,76 @@
-/*
- * Copyright 2020 NY <nyssance@icloud.com>
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     https://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+// SPDX-FileCopyrightText: 2020-2026 NY <nyssance@icloud.com>
+// SPDX-License-Identifier: Apache-2.0
 
 package com.example.genos.ui
 
-import android.content.Intent
-import com.example.genos.API
-import com.example.genos.R
+import androidx.compose.runtime.Composable
 import com.example.genos.model.User
-import genos.extension.navigateTo
-import genos.extension.setImage
-import genos.ui.activity.AppBarActivity
-import genos.ui.fragment.generic.List
-import genos.ui.viewholder.Holder
+import com.example.genos.usersOfPage
+import genos.ui.Avatar
+import genos.ui.CardListItem
+import genos.ui.ListItem
+import genos.ui.ListLayout
+import genos.ui.ListScreen
 
-class UserList : List<User, Holder>() {
-    override fun onCreate(intent: Intent) {
-        call = API.userList(page) // A retrofit call of this fragment.
-        tileId = R.layout.list_item_subtitle // The layout res id of list item.
-    }
+// 一个 REST 列表界面 = 端点 + 条目标识 + 渲染 + 点击, 其余全归框架。
 
-    override fun onDisplayItem(item: User, viewHolder: Holder, viewType: Int) {
-        with(viewHolder) {
-            icon?.setImage(item.avatarUrl)
-            title?.text = item.username
-            subtitle?.text = item.id.toString()
-        }
-    }
-
-    override fun onOpenItem(item: User) {
-        navigateTo(item.link)
-    }
+@Composable
+fun UserListScreen(
+    title: String,
+    navigateBack: (() -> Unit)? = null,
+    onOpenUser: (User) -> Unit,
+) = ListScreen(
+    title = title,
+    load = ::usersOfPage,
+    key = User::id,
+    onOpenItem = onOpenUser,
+    navigateBack = navigateBack,
+) { user ->
+    ListItem(
+        title = user.username,
+        subtitle = "${user.firstName} ${user.lastName}",
+        value = user.id.toString(),
+        leadingContent = { Avatar(user.image) },
+    )
 }
 
-class UserListActivity : AppBarActivity() {
-    override fun onCreateFragment() = UserList()
+@Composable
+fun UserGridScreen(
+    title: String,
+    navigateBack: (() -> Unit)? = null,
+    onOpenUser: (User) -> Unit,
+) = ListScreen(
+    title = title,
+    load = ::usersOfPage,
+    key = User::id,
+    onOpenItem = onOpenUser,
+    layout = ListLayout.Grid(columns = 2),
+    navigateBack = navigateBack,
+) { user ->
+    CardListItem(
+        title = user.username,
+        subtitle = "${user.firstName} ${user.lastName}",
+        value = user.id.toString(),
+        leadingContent = { Avatar(user.image) },
+    )
+}
+
+@Composable
+fun UserStaggeredGridScreen(
+    title: String,
+    navigateBack: (() -> Unit)? = null,
+    onOpenUser: (User) -> Unit,
+) = ListScreen(
+    title = title,
+    load = ::usersOfPage,
+    key = User::id,
+    onOpenItem = onOpenUser,
+    layout = ListLayout.StaggeredGrid(columns = 2),
+    navigateBack = navigateBack,
+) { user ->
+    CardListItem(
+        title = user.username,
+        subtitle = user.email,
+        leadingContent = { Avatar(user.image) },
+    )
 }

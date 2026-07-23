@@ -1,0 +1,63 @@
+// SPDX-FileCopyrightText: 2020-2026 NY <nyssance@icloud.com>
+// SPDX-License-Identifier: Apache-2.0
+
+package genos.repository
+
+import androidx.paging.PagingSource
+import genos.Global
+import kotlinx.coroutines.test.runTest
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import retrofit2.HttpException
+import retrofit2.Response
+
+class PageSourceTest {
+    @After
+    fun tearDown() {
+        Global.onUnauthorized = {}
+    }
+
+    private fun refreshParams() = PagingSource.LoadParams.Refresh<Int>(
+        key = null,
+        loadSize = Global.LIST_PAGE_SIZE,
+        placeholdersEnabled = false,
+    )
+
+    @Test
+    fun firstPageHasNoPreviousKey() = runTest {
+        val source = PageSource { page -> listOf("item of page $page") }
+        val result = source.load(refreshParams()) as PagingSource.LoadResult.Page
+        assertEquals(listOf("item of page ${Global.LIST_START_PAGE}"), result.data)
+        assertEquals(null, result.prevKey)
+        assertEquals(Global.LIST_START_PAGE + 1, result.nextKey)
+    }
+
+    @Test
+    fun emptyPageEndsPaging() = runTest {
+        val source = PageSource<String> { emptyList() }
+        val result = source.load(refreshParams()) as PagingSource.LoadResult.Page
+        assertEquals(null, result.nextKey)
+    }
+
+    @Test
+    fun failureReturnsError() = runTest {
+        val source = PageSource<String> { error("network down") }
+        val result = source.load(refreshParams())
+        assertTrue(result is PagingSource.LoadResult.Error)
+    }
+
+    @Test
+    fun unauthorizedInvokesGlobalHook() = runTest {
+        var unauthorized = false
+        Global.onUnauthorized = { unauthorized = true }
+        val source = PageSource<String> {
+            throw HttpException(Response.error<String>(401, "".toResponseBody()))
+        }
+        val result = source.load(refreshParams())
+        assertTrue(result is PagingSource.LoadResult.Error)
+        assertTrue(unauthorized)
+    }
+}

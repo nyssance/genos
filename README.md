@@ -1,193 +1,186 @@
-# Genos
+# Genos 3
 
-[![Release](https://jitpack.io/v/nyssance/genos.svg)](https://jitpack.io/#nyssance/genos)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.nyssance/genos)](https://central.sonatype.com/artifact/io.github.nyssance/genos)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-👊 Genos makes it very easy to build better mobile apps more quickly and with less code.
-For more information please see [the website][genos].
+👊 Genos makes it easy to build better Android applications quickly and with less application code.
 
 - [Genos for iOS](https://github.com/nyssance/GenosSwift)
-
 - [Genos Samples](https://github.com/nyssance/genos-samples)
 
----
+## Philosophy
+
+A screen is a REST endpoint plus blanks to fill in. Genos provides the complete screen —
+loading, failure, empty, pull-to-refresh, paging, refresh action — and the application
+provides only the endpoint, the item identity, the item rendering and what happens on click.
+
+Screens, deep links and REST endpoints share one vocabulary:
+`UserDetail(username)` ↔ `genos-sample://users/{username}` ↔ `GET /users/{username}`.
+
+## 3.0
+
+Genos 3 keeps the original high-level framework design and replaces the obsolete Android
+implementation with the official 2026 stack:
+
+- Jetpack Compose replaces XML, Views and Fragments. A single activity is the container.
+- **Navigation 3** replaces Intent routing: the back stack is a plain list of
+  `@Serializable` keys the application owns. One `NavBackStack` per tab, restored across
+  process death.
+- `rememberViewModelStoreNavEntryDecorator` scopes one ViewModel per navigation entry.
+- `ListDetailSceneStrategy` provides the canonical adaptive list-detail layout: entries
+  marked `listPane` / `detailPane` become two panes on wide screens automatically.
+- `NavigationSuiteScaffold` adapts tab navigation between bottom bar and navigation rail.
+- Paging 3 replaces the custom RecyclerView paging layer; `PageSource` covers page-number
+  REST endpoints so applications never write a `PagingSource`.
+- Retrofit suspend services + Kotlin Serialization replace `Call.enqueue`.
+- `StateFlow` + `UiState` replace LiveData. Any 401 invokes `Global.onUnauthorized`,
+  restoring the sign-in hook.
+- DataStore replaces XML preferences.
+- Material 3 Expressive theme.
+
+Genos exposes this stack as part of the framework API, so applications depend on Genos
+instead of assembling and versioning the stack again.
 
 ## Installation
 
-### root build.gradle
-
-```groovy
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-        maven { url 'https://jitpack.io' }
-    }
-}
-```
-
-```groovy
-implementation 'com.nyssance.genos:genos:2.0.2'
-```
-
-### root build.gradle.kts
-
-```kotlin
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-        maven { url = uri("https://jitpack.io") }
-    }
-}
-```
-
 ```kotlin
 dependencies {
-    implementation("com.nyssance.genos:genos:2.0.2")
+    implementation("io.github.nyssance:genos:3.0.0-alpha01")
 }
 ```
 
-## Features
+## List
 
-Genos integrate google architecture. just use. if your need learn more info about how genos work, and mvvm, repository , viewmodel etc., see [link](https://developer.android.com/topic/libraries/architecture)
-
-1.Rules
-
-- Activity just as an container, include app bar and drawer/bottom navigation, and one fragment or more.
-- Fragment have two type: list and detail.
-  - list for REST list api, like <https://www.yourdomain.com/api/v1/users/,> list include default `listView`, `adapter`
-  - detail for REST detail api, like <https://www.yourdomain,com/api/v1/users/{:id}/>
-  - call in fragment is a call of it, it's a [Retrofit] call
-- Repository is for load data.
-- ViewModel is for bind data and view.
-
-2.How to use
-
-Create a list fragment, override three methods, 15 lines code, that's all you need to do.
+A REST list screen is one composable call:
 
 ```kotlin
-import genos.ui.fragment.generic.List
-import genos.ui.viewholder.Holder
-
-class UserList : List<User, Holder>() {
-    override fun onCreate() {
-        call = API.userList(page) // A retrofit call of this fragment.
-    }
-
-    override fun onDisplayItem(item: User, viewHolder: Holder, viewType: Int) {
-        with(viewHoloder) {
-            icon?.setImage(item.avatarUrl)
-            title?.text = item.username
-        }
-    }
-
-    override fun onOpenItem(item: User) {
-        // StartActivity or do anything when click item.
-    }
-}
-
-class UserListActivity : AppBarActivity() {
-    override fun onCreateFragment() = UserList()
+@Composable
+fun UserListScreen(title: String, onOpenUser: (User) -> Unit) = ListScreen(
+    title = title,
+    load = { page -> api.contributors(page) }, // The REST endpoint of this screen.
+    key = User::id,
+    onOpenItem = onOpenUser,
+) { user ->
+    ListItem(
+        title = user.username,
+        subtitle = "GitHub contributor",
+        value = user.id.toString(),
+    )
 }
 ```
 
-Create a bottom navigation with four buttons, 10 lines.
+`layout = ListLayout.Grid(2)` or `ListLayout.StaggeredGrid(2)` switches the same screen to
+official lazy grid layouts. `ListItem`, `SelectableListItem` and `CardListItem` cover the
+default, selectable and card rows with official Material 3 components. `SectionedList`
+covers grouped lists.
+
+## Detail
 
 ```kotlin
-// If you need a drawer navigation, use `MainActivity : DrawerActivity`
-class MainActivity : TabBarActivity(mapOf(
-        R.id.navigation_1 to UserList(),
-        R.id.navigation_2 to PlaceholderFragment.instance("2"),
-        R.id.navigation_3 to PlaceholderFragment.instance("3"),
-        R.id.navigation_4 to PlaceholderFragment.instance("4")
-)) {
+@Composable
+fun UserDetailScreen(username: String, navigateBack: (() -> Unit)? = null) = DetailScreen(
+    title = "User",
+    load = { api.user(username) }, // The REST endpoint of this screen.
+    navigateBack = navigateBack,
+) { user, padding ->
+    UserContent(user, Modifier.padding(padding))
+}
+```
+
+`TableDetail` provides the original section-and-row detail presentation.
+
+## Navigation
+
+Routes are plain serializable keys — the single source of truth shared by screens, deep
+links and endpoints:
+
+```kotlin
+@Serializable data object Home : NavKey
+@Serializable data class UserDetail(val username: String) : NavKey
+```
+
+The application shell is four tabs and an entry per key. Navigation is adding and removing
+keys on the back stack:
+
+```kotlin
+class MainActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        router()
         super.onCreate(savedInstanceState)
-        with(Global) { // Config
-            APP_SCHEME = "genos-sample"
+    }
+
+    @Composable
+    override fun Content() {
+        GenosApp(
+            tabs = listOf(
+                Tab(Home, "Home", Icons.Default.Home),
+                Tab(Me, "Me", Icons.Default.AccountCircle),
+            ),
+            deepLink = intent.data?.let(Router::resolve),
+        ) { backStack ->
+            entry<Home>(metadata = ListDetailSceneStrategy.listPane()) {
+                UserListScreen("Home") { backStack.add(UserDetail(it.username)) }
+            }
+            entry<UserDetail>(metadata = ListDetailSceneStrategy.detailPane()) { key ->
+                UserDetailScreen(key.username) { backStack.removeLastOrNull() }
+            }
+            entry<Me> { MeScreen { backStack.add(it) } }
         }
-        router() // Set router
     }
 }
 ```
 
-## Tutorial
+Deep links follow the same vocabulary:
 
-[Develop an app in 10 minutes][genos].
+```kotlin
+fun router() {
+    Global.APP_SCHEME = "genos-sample"
+    Router.route("users") { Users }
+    Router.route("users/{username}") { UserDetail(requireNotNull(it["username"])) }
+}
+```
 
 ## Architecture
 
 ```txt
 genos
-├── Global.kt                               Global config.
-├── Helper.kt
-├── extension
-│         ├── Fragment+Extension.kt
-│         ├── ImageView+Extension.kt
-│         └── String+Extension.kt
+├── Global.kt                Global config: APP_SCHEME, AUTH, paging defaults.
+├── Router.kt                Deep link ↔ NavKey, convention based.
 ├── model
-│         ├── BaseItem.kt
-│         └── Item.kt
+│   └── Item.kt              Table row: title, value, onClick.
+├── network
+│   └── Retrofit.kt          retrofit() with auth interceptor and serialization.
 ├── repository
-│         ├── HttpRepository.kt                   Default http repository.
-│         ├── HttpUtil.kt
-│         ├── IRepository.kt
-│         ├── NetworkState.kt
-│         └── Status.kt
-├── ui
-│         ├── BaseAdapter.kt                      Default Adapter for list fragment.
-│         ├── BaseViewModel.kt                    Default ViewModel for list and detail fragment.
-│         ├── activity
-│         │         ├── AppBarActivity.kt               Activity with an app bar.
-│         │         ├── CollapsingActivity.kt           Activity with a collapsing app bar.
-│         │         ├── DrawerActivity.kt               Activity with drawer.
-│         │         ├── TabBarActivity.kt               Activity with bottom navigation.
-│         │         ├── WebActivity.kt
-│         │         ├── base                            Design your activity by extends activity in base.
-│         │         │      ├── BaseActivity.kt
-│         │         │      ├── ContainerActivity.kt
-│         │         │      └── NavigationActivity.kt
-│         ├── fragment
-│         │         ├── ActionSheet.kt
-│         │         ├── Dialog.kt
-│         │         ├── PlaceholderFragment.kt
-│         │         ├── ViewPagerFragment.kt            Fragment with a view pager.
-│         │         ├── base                            Design your fragment by extends fragment in base.
-│         │         │         ├── BaseFragment.kt
-│         │         │         ├── ListFragment.kt
-│         │         │         ├── LoaderFragment.kt
-│         │         │         ├── ObjectFragment.kt
-│         │         │         └── RecyclerViewFragment.kt
-│         │         └── generic
-│         │             ├── Detail.kt                   Fragment for detail.
-│         │             ├── GridViewList.kt             Fragment with a grid layout, user for grid list.
-│         │             ├── List.kt                     Fragment with a linear layout, use for stand list, one item per line.
-│         │             ├── StaggeredGridViewList.kt    Fragment with a staggered grid layout, use for waterfall list.
-│         │             └── TableViewDetail.kt
-│         └── viewholder
-│             ├── BaseHolder.kt                   Base holder.
-│             └── Holder.kt                       A holder with icon, title, subtitle, accessory.
-└── vendor
-          └── Retrofit.kt
+│   ├── IRepository.kt       suspend load(): Data
+│   ├── HttpRepository.kt
+│   └── PageSource.kt        Page-number PagingSource for REST list endpoints.
+└── ui
+    ├── App.kt               GenosApp: NavigationSuiteScaffold + Navigation 3 shell.
+    ├── ListScreen.kt        REST list screen: column, grid, staggered grid.
+    ├── DetailScreen.kt      REST detail screen.
+    ├── TableDetail.kt       Section-and-row detail presentation.
+    ├── SectionedList.kt     Grouped list with sticky headers.
+    ├── ListItem.kt          ListItem, SelectableListItem, CardListItem.
+    ├── ActionSheet.kt       Modal bottom sheet actions.
+    ├── Placeholder.kt
+    ├── Web.kt               WebView composable; WebScreen.kt adds the scaffold.
+    ├── UiState.kt           Loading, Success, Error.
+    ├── BaseViewModel.kt     UiState + refresh for detail screens.
+    ├── PagingViewModel.kt   Cached Pager for list screens.
+    ├── Loader.kt            rememberPagingItems / rememberLoader (per NavEntry).
+    └── activity
+        └── BaseActivity.kt  Edge-to-edge + Material 3 Expressive theme.
 ```
-
-## Syntactic sugar
-
-`ifBlank`, `orEmpty`
 
 ## Vendor
 
-- [Android Jetpack](https://developer.android.com/jetpack)
-- [Glide](https://github.com/bumptech/glide)
-- [Logger](https://github.com/orhanobut/logger)
-- [Retrofit]
-- [AgentWeb](https://github.com/Justson/AgentWeb)
+- [Jetpack Compose](https://developer.android.com/compose), Material 3 Expressive, Adaptive
+- [Navigation 3](https://developer.android.com/guide/navigation/navigation-3)
+- [Paging 3](https://developer.android.com/topic/libraries/architecture/paging/v3-overview)
+- [DataStore](https://developer.android.com/topic/libraries/architecture/datastore)
+- [Kotlin Serialization](https://github.com/Kotlin/kotlinx.serialization)
+- [OkHttp](https://square.github.io/okhttp/) / [Retrofit](https://square.github.io/retrofit/)
 
 ## License
 
-Genos is released under the GPLv3 license. [See LICENSE](https://github.com/nyssance/genos/blob/main/LICENSE) for details.
-
-[genos]: https://nyssance.github.io/genos/
-[Retrofit]: https://square.github.io/retrofit/
-[2]: https://search.maven.org/remote_content?g=com.nyssance.genos&a=genos&v=LATEST
-[10]: https://developer.android.com/studio/projects/create-project
+Genos is released under the Apache 2.0 license. [See LICENSE](LICENSE) for details.

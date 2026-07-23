@@ -1,41 +1,35 @@
-/*
- * Copyright 2020 NY <nyssance@icloud.com>
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     https://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-@file:Suppress("NonAsciiCharacters")
+// SPDX-FileCopyrightText: 2020-2026 NY <nyssance@icloud.com>
+// SPDX-License-Identifier: Apache-2.0
 
 package com.example.genos
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.genos.ui.Discover
-import com.example.genos.ui.UserDetail
+import com.example.genos.ui.DiscoverScreen
+import com.example.genos.ui.MessageScreen
+import com.example.genos.ui.SettingsScreen
 
-@Preview
+@Preview(showBackground = true)
 @Composable
-private fun Discover_发现() {
+private fun DiscoverPreview() {
     MaterialTheme {
-        Discover("discover")
+        DiscoverScreen(open = {})
     }
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
-private fun UserDetail_用户详情() {
+private fun MessagePreview() {
     MaterialTheme {
-        UserDetail("user")
+        MessageScreen()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SettingsPreview() {
+    MaterialTheme {
+        SettingsScreen()
     }
 }

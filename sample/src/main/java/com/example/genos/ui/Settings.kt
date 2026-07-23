@@ -1,32 +1,58 @@
-/*
- * Copyright 2020 NY <nyssance@icloud.com>
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     https://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+// SPDX-FileCopyrightText: 2020-2026 NY <nyssance@icloud.com>
+// SPDX-License-Identifier: Apache-2.0
 
 package com.example.genos.ui
 
-import android.os.Bundle
-import androidx.preference.PreferenceFragmentCompat
-import com.example.genos.R
-import genos.ui.activity.AppBarActivity
+import android.content.Context
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.preferencesDataStore
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import genos.ui.Screen
+import kotlinx.coroutines.launch
 
-class SettingsActivity : AppBarActivity() {
-    override fun onCreateFragment() = Settings()
+private val Context.settingsDataStore by preferencesDataStore(name = "settings")
+private val notificationsEnabledKey = booleanPreferencesKey("notifications_enabled")
 
-    class Settings : PreferenceFragmentCompat() {
-        override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
-            setPreferencesFromResource(R.xml.root_preferences, rootKey)
+@Composable
+fun SettingsScreen(navigateBack: (() -> Unit)? = null) = Screen(
+    title = "Settings",
+    navigateBack = navigateBack,
+) { padding ->
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val preferences by context.settingsDataStore.data.collectAsStateWithLifecycle(
+        initialValue = emptyPreferences(),
+    )
+    val notificationsEnabled = preferences[notificationsEnabledKey] ?: false
+
+    Column(modifier = Modifier.padding(padding)) {
+        ListItem(
+            trailingContent = {
+                Switch(
+                    checked = notificationsEnabled,
+                    onCheckedChange = { enabled ->
+                        coroutineScope.launch {
+                            context.settingsDataStore.edit { mutablePreferences ->
+                                mutablePreferences[notificationsEnabledKey] = enabled
+                            }
+                        }
+                    },
+                )
+            },
+        ) {
+            Text("Notifications")
         }
     }
 }
