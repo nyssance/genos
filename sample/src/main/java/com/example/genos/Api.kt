@@ -16,13 +16,20 @@ val api: Api = retrofit(BASE_URL).create(Api::class.java)
 
 interface Api {
     @GET("users")
-    suspend fun users(@Query("limit") limit: Int, @Query("skip") skip: Int): UsersResponse
+    suspend fun users(
+        @Query("limit") limit: Int,
+        @Query("skip") skip: Int,
+    ): UsersResponse
 
     @GET("users/{id}")
-    suspend fun user(@Path("id") id: Long): User
+    suspend fun user(
+        @Path("id") id: Long,
+    ): User
 }
 
-suspend fun usersOfPage(page: Int): List<User> = api.users(
-    limit = Global.LIST_PAGE_SIZE,
-    skip = (page - Global.LIST_START_PAGE) * Global.LIST_PAGE_SIZE,
-).users
+suspend fun usersOfPage(page: Int): List<User> =
+    api
+        .users(
+            limit = Global.listPageSize,
+            skip = (page - Global.listStartPage) * Global.listPageSize,
+        ).users

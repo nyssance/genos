@@ -34,32 +34,34 @@ fun TableDetail(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .padding(padding)
-            .verticalScroll(rememberScrollState()),
+        modifier =
+            modifier
+                .padding(padding)
+                .verticalScroll(rememberScrollState()),
     ) {
         sections.forEach { section ->
             section.title?.let {
                 Text(
                     text = it,
-                    modifier = Modifier.padding(
-                        start = 16.dp,
-                        top = 24.dp,
-                        end = 16.dp,
-                        bottom = 8.dp,
-                    ),
+                    modifier =
+                        Modifier.padding(
+                            start = 16.dp,
+                            top = 24.dp,
+                            end = 16.dp,
+                            bottom = 8.dp,
+                        ),
                     fontWeight = FontWeight.SemiBold,
                 )
             }
             section.rows.forEach { row ->
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(
-                            row.onClick?.let { Modifier.clickable(onClick = it) }
-                                ?: Modifier,
-                        )
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .then(
+                                row.onClick?.let { Modifier.clickable(onClick = it) }
+                                    ?: Modifier,
+                            ).padding(horizontal = 16.dp, vertical = 14.dp),
                     horizontalArrangement = Arrangement.spacedBy(24.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

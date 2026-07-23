@@ -50,23 +50,25 @@ class MainActivity : BaseActivity() {
     @Composable
     override fun Content() {
         GenosApp(
-            tabs = listOf(
-                Tab(Home, "Home", Icons.Default.Home),
-                Tab(Discover, "Discover", Icons.Default.Explore),
-                Tab(Message, "Messages", Icons.Default.Mail),
-                Tab(Me, "Me", Icons.Default.AccountCircle),
-            ),
+            tabs =
+                listOf(
+                    Tab(Home, "Home", Icons.Default.Home),
+                    Tab(Discover, "Discover", Icons.Default.Explore),
+                    Tab(Message, "Messages", Icons.Default.Mail),
+                    Tab(Me, "Me", Icons.Default.AccountCircle),
+                ),
             deepLink = deepLink.value,
         ) { backStack ->
             entry<Home>(
-                metadata = ListDetailSceneStrategy.listPane(
-                    detailPlaceholder = {
-                        Placeholder(
-                            title = "Select a user",
-                            message = "Choose a user to view details.",
-                        )
-                    },
-                ),
+                metadata =
+                    ListDetailSceneStrategy.listPane(
+                        detailPlaceholder = {
+                            Placeholder(
+                                title = "Select a user",
+                                message = "Choose a user to view details.",
+                            )
+                        },
+                    ),
             ) {
                 UserListScreen(title = "Home") { backStack.add(UserDetail(it.id)) }
             }

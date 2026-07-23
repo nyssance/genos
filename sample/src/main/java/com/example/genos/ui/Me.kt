@@ -13,21 +13,22 @@ import genos.ui.ListItem
 import genos.ui.Screen
 
 @Composable
-fun MeScreen(open: (NavKey) -> Unit) = Screen(title = "Me") { padding ->
-    Column(modifier = Modifier.padding(padding)) {
-        ListItem(
-            title = "Users",
-            onClick = { open(Users) },
-        )
-        HorizontalDivider()
-        ListItem(
-            title = "Help",
-            onClick = { open(Help) },
-        )
-        HorizontalDivider()
-        ListItem(
-            title = "Settings",
-            onClick = { open(Settings) },
-        )
+fun MeScreen(open: (NavKey) -> Unit) =
+    Screen(title = "Me") { padding ->
+        Column(modifier = Modifier.padding(padding)) {
+            ListItem(
+                title = "Users",
+                onClick = { open(Users) },
+            )
+            HorizontalDivider()
+            ListItem(
+                title = "Help",
+                onClick = { open(Help) },
+            )
+            HorizontalDivider()
+            ListItem(
+                title = "Settings",
+                onClick = { open(Settings) },
+            )
+        }
     }
-}

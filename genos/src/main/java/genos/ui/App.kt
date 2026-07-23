@@ -5,6 +5,7 @@ package genos.ui
 
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
@@ -15,7 +16,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
@@ -81,7 +81,10 @@ fun GenosApp(
 }
 
 @Composable
-private fun DeepLinkEffect(deepLink: NavKey?, backStack: NavBackStack<NavKey>) {
+private fun DeepLinkEffect(
+    deepLink: NavKey?,
+    backStack: NavBackStack<NavKey>,
+) {
     LaunchedEffect(deepLink) {
         if (deepLink != null && backStack.lastOrNull() != deepLink) {
             backStack.add(deepLink)
@@ -100,13 +103,15 @@ private fun GenosNavDisplay(
         backStack = backStack,
         modifier = modifier,
         onBack = { backStack.removeLastOrNull() },
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator(),
-        ),
+        entryDecorators =
+            listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+            ),
         sceneStrategies = listOf(rememberListDetailSceneStrategy<NavKey>()),
-        entryProvider = entryProvider {
-            entries(backStack)
-        },
+        entryProvider =
+            entryProvider {
+                entries(backStack)
+            },
     )
 }

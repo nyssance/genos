@@ -20,44 +20,50 @@ class PageSourceTest {
         Global.onUnauthorized = {}
     }
 
-    private fun refreshParams() = PagingSource.LoadParams.Refresh<Int>(
-        key = null,
-        loadSize = Global.LIST_PAGE_SIZE,
-        placeholdersEnabled = false,
-    )
+    private fun refreshParams() =
+        PagingSource.LoadParams.Refresh<Int>(
+            key = null,
+            loadSize = Global.listPageSize,
+            placeholdersEnabled = false,
+        )
 
     @Test
-    fun firstPageHasNoPreviousKey() = runTest {
-        val source = PageSource { page -> listOf("item of page $page") }
-        val result = source.load(refreshParams()) as PagingSource.LoadResult.Page
-        assertEquals(listOf("item of page ${Global.LIST_START_PAGE}"), result.data)
-        assertEquals(null, result.prevKey)
-        assertEquals(Global.LIST_START_PAGE + 1, result.nextKey)
-    }
-
-    @Test
-    fun emptyPageEndsPaging() = runTest {
-        val source = PageSource<String> { emptyList() }
-        val result = source.load(refreshParams()) as PagingSource.LoadResult.Page
-        assertEquals(null, result.nextKey)
-    }
-
-    @Test
-    fun failureReturnsError() = runTest {
-        val source = PageSource<String> { error("network down") }
-        val result = source.load(refreshParams())
-        assertTrue(result is PagingSource.LoadResult.Error)
-    }
-
-    @Test
-    fun unauthorizedInvokesGlobalHook() = runTest {
-        var unauthorized = false
-        Global.onUnauthorized = { unauthorized = true }
-        val source = PageSource<String> {
-            throw HttpException(Response.error<String>(401, "".toResponseBody()))
+    fun firstPageHasNoPreviousKey() =
+        runTest {
+            val source = PageSource { page -> listOf("item of page $page") }
+            val result = source.load(refreshParams()) as PagingSource.LoadResult.Page
+            assertEquals(listOf("item of page ${Global.listStartPage}"), result.data)
+            assertEquals(null, result.prevKey)
+            assertEquals(Global.listStartPage + 1, result.nextKey)
         }
-        val result = source.load(refreshParams())
-        assertTrue(result is PagingSource.LoadResult.Error)
-        assertTrue(unauthorized)
-    }
+
+    @Test
+    fun emptyPageEndsPaging() =
+        runTest {
+            val source = PageSource<String> { emptyList() }
+            val result = source.load(refreshParams()) as PagingSource.LoadResult.Page
+            assertEquals(null, result.nextKey)
+        }
+
+    @Test
+    fun failureReturnsError() =
+        runTest {
+            val source = PageSource<String> { error("network down") }
+            val result = source.load(refreshParams())
+            assertTrue(result is PagingSource.LoadResult.Error)
+        }
+
+    @Test
+    fun unauthorizedInvokesGlobalHook() =
+        runTest {
+            var unauthorized = false
+            Global.onUnauthorized = { unauthorized = true }
+            val source =
+                PageSource<String> {
+                    throw HttpException(Response.error<String>(401, "".toResponseBody()))
+                }
+            val result = source.load(refreshParams())
+            assertTrue(result is PagingSource.LoadResult.Error)
+            assertTrue(unauthorized)
+        }
 }

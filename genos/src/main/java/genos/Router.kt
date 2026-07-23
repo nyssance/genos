@@ -18,12 +18,15 @@ object Router {
 
     private val routes = mutableListOf<Route>()
 
-    fun route(pattern: String, create: (parameters: Map<String, String>) -> NavKey) {
+    fun route(
+        pattern: String,
+        create: (parameters: Map<String, String>) -> NavKey,
+    ) {
         routes += Route(pattern.trim('/').split('/'), create)
     }
 
     fun resolve(uri: Uri): NavKey? {
-        if (uri.scheme != Global.APP_SCHEME) {
+        if (uri.scheme != Global.appScheme) {
             return null
         }
         val segments = listOfNotNull(uri.host) + uri.pathSegments
@@ -34,10 +37,13 @@ object Router {
             val parameters = mutableMapOf<String, String>()
             for ((expected, actual) in route.segments.zip(segments)) {
                 when {
-                    expected.startsWith("{") && expected.endsWith("}") ->
+                    expected.startsWith("{") && expected.endsWith("}") -> {
                         parameters[expected.substring(1, expected.length - 1)] = actual
+                    }
 
-                    expected != actual -> return@firstNotNullOfOrNull null
+                    expected != actual -> {
+                        return@firstNotNullOfOrNull null
+                    }
                 }
             }
             route.create(parameters)

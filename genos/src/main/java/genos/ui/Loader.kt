@@ -16,13 +16,14 @@ import genos.repository.HttpRepository
 @Composable
 fun <Item : Any> rememberPagingItems(
     key: String? = null,
-    pageSize: Int = Global.LIST_PAGE_SIZE,
+    pageSize: Int = Global.listPageSize,
     load: suspend (page: Int) -> List<Item>,
 ): LazyPagingItems<Item> {
-    val viewModel: PagingViewModel<Item> = viewModel(
-        key = key,
-        factory = PagingViewModel.factory(pageSize, load),
-    )
+    val viewModel: PagingViewModel<Item> =
+        viewModel(
+            key = key,
+            factory = PagingViewModel.factory(pageSize, load),
+        )
     return viewModel.items.collectAsLazyPagingItems()
 }
 
@@ -30,7 +31,8 @@ fun <Item : Any> rememberPagingItems(
 fun <Data : Any> rememberLoader(
     key: String? = null,
     load: suspend () -> Data,
-): BaseViewModel<Data> = viewModel(
-    key = key,
-    factory = BaseViewModel.factory(HttpRepository(load)),
-)
+): BaseViewModel<Data> =
+    viewModel(
+        key = key,
+        factory = BaseViewModel.factory(HttpRepository(load)),
+    )

@@ -24,36 +24,46 @@ private enum class Component {
 }
 
 @Composable
-fun ComponentsScreen(navigateBack: (() -> Unit)? = null) = Screen(
-    title = "Components",
-    navigateBack = navigateBack,
-) { padding ->
-    var selected by remember { mutableStateOf(false) }
-    SectionedList(
-        sections = listOf(
-            ListSection(
-                title = "List items",
-                items = Component.entries,
-            ),
-        ),
-        key = { it },
-        modifier = Modifier.padding(padding),
-    ) { item ->
-        when (item) {
-            Component.Default -> ListItem(
-                title = "Default",
-                subtitle = "Supporting text",
-                value = "Value",
-            )
-            Component.Selectable -> SelectableListItem(
-                title = "Selectable",
-                selected = selected,
-                onSelect = { selected = !selected },
-            )
-            Component.Card -> CardListItem(
-                title = "Card",
-                subtitle = "Material 3 card list item",
-            )
+fun ComponentsScreen(navigateBack: (() -> Unit)? = null) =
+    Screen(
+        title = "Components",
+        navigateBack = navigateBack,
+    ) { padding ->
+        var selected by remember { mutableStateOf(false) }
+        SectionedList(
+            sections =
+                listOf(
+                    ListSection(
+                        title = "List items",
+                        items = Component.entries,
+                    ),
+                ),
+            key = { it },
+            modifier = Modifier.padding(padding),
+        ) { item ->
+            when (item) {
+                Component.Default -> {
+                    ListItem(
+                        title = "Default",
+                        subtitle = "Supporting text",
+                        value = "Value",
+                    )
+                }
+
+                Component.Selectable -> {
+                    SelectableListItem(
+                        title = "Selectable",
+                        selected = selected,
+                        onSelect = { selected = !selected },
+                    )
+                }
+
+                Component.Card -> {
+                    CardListItem(
+                        title = "Card",
+                        subtitle = "Material 3 card list item",
+                    )
+                }
+            }
         }
     }
-}

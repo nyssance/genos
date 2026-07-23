@@ -30,10 +30,14 @@ data object UserGrid : NavKey
 data object UserStaggeredGrid : NavKey
 
 @Serializable
-data class UserDetail(val id: Long) : NavKey
+data class UserDetail(
+    val id: Long,
+) : NavKey
 
 @Serializable
-data class UserTableDetail(val id: Long) : NavKey
+data class UserTableDetail(
+    val id: Long,
+) : NavKey
 
 @Serializable
 data object Components : NavKey

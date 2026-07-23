@@ -14,12 +14,12 @@ class PageSource<Item : Any>(
     private val load: suspend (page: Int) -> List<Item>,
 ) : PagingSource<Int, Item>() {
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Item> {
-        val page = params.key ?: Global.LIST_START_PAGE
+        val page = params.key ?: Global.listStartPage
         return try {
             val items = load(page)
             LoadResult.Page(
                 data = items,
-                prevKey = if (page == Global.LIST_START_PAGE) null else page - 1,
+                prevKey = if (page == Global.listStartPage) null else page - 1,
                 nextKey = if (items.isEmpty()) null else page + 1,
             )
         } catch (cause: CancellationException) {

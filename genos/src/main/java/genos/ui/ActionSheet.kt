@@ -33,9 +33,10 @@ fun ActionSheet(
             )
             actions.forEachIndexed { index, label ->
                 ListItem(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onAction(index) },
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable { onAction(index) },
                 ) {
                     Text(label)
                 }

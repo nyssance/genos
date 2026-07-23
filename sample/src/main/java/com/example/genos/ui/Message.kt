@@ -12,15 +12,16 @@ import genos.ui.Placeholder
 import genos.ui.Screen
 
 @Composable
-fun MessageScreen() = Screen(title = "Messages") { padding ->
-    val pagerState = rememberPagerState(pageCount = { 3 })
-    HorizontalPager(
-        state = pagerState,
-        modifier = Modifier.padding(padding),
-    ) { page ->
-        Placeholder(
-            title = "Tab ${page + 1}",
-            message = "Message page ${page + 1}",
-        )
+fun MessageScreen() =
+    Screen(title = "Messages") { padding ->
+        val pagerState = rememberPagerState(pageCount = { 3 })
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.padding(padding),
+        ) { page ->
+            Placeholder(
+                title = "Tab ${page + 1}",
+                message = "Message page ${page + 1}",
+            )
+        }
     }
-}

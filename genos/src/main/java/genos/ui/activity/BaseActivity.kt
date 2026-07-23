@@ -30,11 +30,12 @@ abstract class BaseActivity : ComponentActivity() {
     @Composable
     protected open fun Theme(content: @Composable () -> Unit) {
         MaterialExpressiveTheme(
-            colorScheme = if (isSystemInDarkTheme()) {
-                darkColorScheme()
-            } else {
-                expressiveLightColorScheme()
-            },
+            colorScheme =
+                if (isSystemInDarkTheme()) {
+                    darkColorScheme()
+                } else {
+                    expressiveLightColorScheme()
+                },
             content = content,
         )
     }

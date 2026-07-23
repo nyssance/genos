@@ -32,15 +32,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.nyssance.genos.R
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
+import com.nyssance.genos.R
 
 /** 列表布局: 对应 Genos 2 的 List / GridViewList / StaggeredGridViewList。 */
 sealed interface ListLayout {
     data object Column : ListLayout
-    data class Grid(val columns: Int) : ListLayout
-    data class StaggeredGrid(val columns: Int) : ListLayout
+
+    data class Grid(
+        val columns: Int,
+    ) : ListLayout
+
+    data class StaggeredGrid(
+        val columns: Int,
+    ) : ListLayout
 }
 
 /**
@@ -91,16 +97,25 @@ fun <Item : Any> ListScreen(
         PullToRefreshBox(
             isRefreshing = items.loadState.refresh == LoadState.Loading,
             onRefresh = items::refresh,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding),
         ) {
             when (val refresh = items.loadState.refresh) {
-                LoadState.Loading -> Loading()
-                is LoadState.Error -> LoadError(refresh.error, items::retry)
-                is LoadState.NotLoading -> when {
-                    items.itemCount == 0 -> Centered { empty() }
-                    else -> Items(items, key, onOpenItem, layout, itemContent)
+                LoadState.Loading -> {
+                    Loading()
+                }
+
+                is LoadState.Error -> {
+                    LoadError(refresh.error, items::retry)
+                }
+
+                is LoadState.NotLoading -> {
+                    when {
+                        items.itemCount == 0 -> Centered { empty() }
+                        else -> Items(items, key, onOpenItem, layout, itemContent)
+                    }
                 }
             }
         }
@@ -118,9 +133,10 @@ private fun <Item : Any> Items(
     val cell: @Composable (index: Int) -> Unit = { index ->
         items[index]?.let { value ->
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { onOpenItem(value) },
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable { onOpenItem(value) },
             ) {
                 itemContent(value)
             }
@@ -128,55 +144,77 @@ private fun <Item : Any> Items(
     }
     val cellKey: (index: Int) -> Any = { index -> items[index]?.let(key) ?: index }
     when (layout) {
-        ListLayout.Column -> LazyColumn(modifier = Modifier.fillMaxSize()) {
-            items(count = items.itemCount, key = cellKey) { index ->
-                cell(index)
-                if (index < items.itemCount - 1) {
-                    HorizontalDivider()
+        ListLayout.Column -> {
+            LazyColumn(modifier = Modifier.fillMaxSize()) {
+                items(count = items.itemCount, key = cellKey) { index ->
+                    cell(index)
+                    if (index < items.itemCount - 1) {
+                        HorizontalDivider()
+                    }
                 }
-            }
-            when (val append = items.loadState.append) {
-                LoadState.Loading -> item { AppendLoading() }
-                is LoadState.Error -> item { AppendError(append.error, items::retry) }
-                is LoadState.NotLoading -> Unit
+                when (val append = items.loadState.append) {
+                    LoadState.Loading -> item { AppendLoading() }
+                    is LoadState.Error -> item { AppendError(append.error, items::retry) }
+                    is LoadState.NotLoading -> Unit
+                }
             }
         }
 
-        is ListLayout.Grid -> LazyVerticalGrid(
-            columns = GridCells.Fixed(layout.columns),
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            items(count = items.itemCount, key = cellKey) { index ->
-                cell(index)
-            }
-            when (val append = items.loadState.append) {
-                LoadState.Loading -> item(span = { GridItemSpan(maxLineSpan) }) { AppendLoading() }
-                is LoadState.Error -> item(span = { GridItemSpan(maxLineSpan) }) {
-                    AppendError(append.error, items::retry)
+        is ListLayout.Grid -> {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(layout.columns),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(count = items.itemCount, key = cellKey) { index ->
+                    cell(index)
                 }
-                is LoadState.NotLoading -> Unit
+                when (val append = items.loadState.append) {
+                    LoadState.Loading -> {
+                        item(span = { GridItemSpan(maxLineSpan) }) { AppendLoading() }
+                    }
+
+                    is LoadState.Error -> {
+                        item(span = { GridItemSpan(maxLineSpan) }) {
+                            AppendError(append.error, items::retry)
+                        }
+                    }
+
+                    is LoadState.NotLoading -> {
+                        Unit
+                    }
+                }
             }
         }
 
-        is ListLayout.StaggeredGrid -> LazyVerticalStaggeredGrid(
-            columns = StaggeredGridCells.Fixed(layout.columns),
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalItemSpacing = 8.dp,
-        ) {
-            items(count = items.itemCount, key = cellKey) { index ->
-                cell(index)
-            }
-            when (val append = items.loadState.append) {
-                LoadState.Loading -> item(span = StaggeredGridItemSpan.FullLine) { AppendLoading() }
-                is LoadState.Error -> item(span = StaggeredGridItemSpan.FullLine) {
-                    AppendError(append.error, items::retry)
+        is ListLayout.StaggeredGrid -> {
+            LazyVerticalStaggeredGrid(
+                columns = StaggeredGridCells.Fixed(layout.columns),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalItemSpacing = 8.dp,
+            ) {
+                items(count = items.itemCount, key = cellKey) { index ->
+                    cell(index)
                 }
-                is LoadState.NotLoading -> Unit
+                when (val append = items.loadState.append) {
+                    LoadState.Loading -> {
+                        item(span = StaggeredGridItemSpan.FullLine) { AppendLoading() }
+                    }
+
+                    is LoadState.Error -> {
+                        item(span = StaggeredGridItemSpan.FullLine) {
+                            AppendError(append.error, items::retry)
+                        }
+                    }
+
+                    is LoadState.NotLoading -> {
+                        Unit
+                    }
+                }
             }
         }
     }

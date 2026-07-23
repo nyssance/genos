@@ -34,27 +34,31 @@ class BaseViewModelTest {
     }
 
     @Test
-    fun refreshRecoversAfterFailedLoad() = runTest(dispatcher) {
-        var attempts = 0
-        val viewModel = BaseViewModel(
-            IRepository {
-                attempts += 1
-                if (attempts == 1) {
-                    error("first load failed")
+    fun refreshRecoversAfterFailedLoad() =
+        runTest(dispatcher) {
+            var attempts = 0
+            val viewModel =
+                BaseViewModel(
+                    IRepository {
+                        attempts += 1
+                        if (attempts == 1) {
+                            error("first load failed")
+                        }
+                        "loaded"
+                    },
+                )
+            val failure =
+                backgroundScope.async(UnconfinedTestDispatcher(testScheduler)) {
+                    viewModel.uiState.first { it is UiState.Error }
                 }
-                "loaded"
-            },
-        )
-        val failure = backgroundScope.async(UnconfinedTestDispatcher(testScheduler)) {
-            viewModel.uiState.first { it is UiState.Error }
-        }
 
-        assertTrue(failure.await() is UiState.Error)
+            assertTrue(failure.await() is UiState.Error)
 
-        val success = backgroundScope.async(UnconfinedTestDispatcher(testScheduler)) {
-            viewModel.uiState.first { it is UiState.Success }
+            val success =
+                backgroundScope.async(UnconfinedTestDispatcher(testScheduler)) {
+                    viewModel.uiState.first { it is UiState.Success }
+                }
+            viewModel.refresh()
+            assertEquals(UiState.Success("loaded"), success.await())
         }
-        viewModel.refresh()
-        assertEquals(UiState.Success("loaded"), success.await())
-    }
 }

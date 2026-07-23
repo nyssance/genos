@@ -20,22 +20,25 @@ fun UserTableDetailScreen(
     navigateBack = navigateBack,
 ) { user, padding ->
     TableDetail(
-        sections = listOf(
-            Section(
-                title = "Profile",
-                rows = listOf(
-                    Item("Username", user.username),
-                    Item("Name", "${user.firstName} ${user.lastName}"),
-                    Item("ID", user.id.toString()),
+        sections =
+            listOf(
+                Section(
+                    title = "Profile",
+                    rows =
+                        listOf(
+                            Item("Username", user.username),
+                            Item("Name", "${user.firstName} ${user.lastName}"),
+                            Item("ID", user.id.toString()),
+                        ),
+                ),
+                Section(
+                    title = "Contact",
+                    rows =
+                        listOf(
+                            Item("Email", user.email),
+                        ),
                 ),
             ),
-            Section(
-                title = "Contact",
-                rows = listOf(
-                    Item("Email", user.email),
-                ),
-            ),
-        ),
         padding = padding,
     )
 }

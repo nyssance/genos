@@ -22,7 +22,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
 }
 
 dependencies {
@@ -63,7 +62,7 @@ mavenPublishing {
     if (providers.gradleProperty("signingInMemoryKey").isPresent) {
         signAllPublications()
     }
-    coordinates("io.github.nyssance", "genos", "3.0.0-alpha01")
+    coordinates("io.github.nyssance", "genos", "3.0.0-alpha02")
     pom {
         name = "Genos"
         description = "A high-level Android application framework."

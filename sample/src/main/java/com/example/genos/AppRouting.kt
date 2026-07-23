@@ -10,7 +10,7 @@ import genos.Global
 import genos.Router
 
 fun router() {
-    Global.APP_SCHEME = "genos-sample"
+    Global.appScheme = "genos-sample"
     Router.route("users") { Users }
     Router.route("users/{id}") { UserDetail(requireNotNull(it["id"]).toLong()) }
     Router.route("settings") { Settings }

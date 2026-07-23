@@ -30,9 +30,10 @@ import com.nyssance.genos.R
 @Composable
 internal fun Centered(content: @Composable () -> Unit) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -49,7 +50,10 @@ internal fun Loading() {
 }
 
 @Composable
-internal fun LoadError(cause: Throwable, retry: () -> Unit) {
+internal fun LoadError(
+    cause: Throwable,
+    retry: () -> Unit,
+) {
     Centered {
         Text(cause.message.orEmpty())
         IconButton(onClick = retry) {
@@ -64,9 +68,10 @@ internal fun LoadError(cause: Throwable, retry: () -> Unit) {
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 internal fun AppendLoading() {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
         horizontalArrangement = Arrangement.Center,
     ) {
         LoadingIndicator()
@@ -74,11 +79,15 @@ internal fun AppendLoading() {
 }
 
 @Composable
-internal fun AppendError(cause: Throwable, retry: () -> Unit) {
+internal fun AppendError(
+    cause: Throwable,
+    retry: () -> Unit,
+) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {

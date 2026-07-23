@@ -23,9 +23,10 @@ fun Avatar(
     AsyncImage(
         model = url,
         contentDescription = null,
-        modifier = modifier
-            .size(size)
-            .clip(CircleShape),
+        modifier =
+            modifier
+                .size(size)
+                .clip(CircleShape),
         contentScale = ContentScale.Crop,
     )
 }

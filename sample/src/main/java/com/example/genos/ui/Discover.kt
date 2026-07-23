@@ -24,66 +24,68 @@ import genos.ui.ActionSheet
 import genos.ui.Screen
 
 @Composable
-fun DiscoverScreen(open: (NavKey) -> Unit) = Screen(title = "Discover") { padding ->
-    var showActions by remember { mutableStateOf(false) }
-    var showDialog by remember { mutableStateOf(false) }
+fun DiscoverScreen(open: (NavKey) -> Unit) =
+    Screen(title = "Discover") { padding ->
+        var showActions by remember { mutableStateOf(false) }
+        var showDialog by remember { mutableStateOf(false) }
 
-    Card(
-        modifier = Modifier
-            .padding(padding)
-            .fillMaxWidth()
-            .padding(24.dp),
-    ) {
-        Column(
-            modifier = Modifier.padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+        Card(
+            modifier =
+                Modifier
+                    .padding(padding)
+                    .fillMaxWidth()
+                    .padding(24.dp),
         ) {
-            Text("Material 3 Expressive")
-            Button(onClick = { showActions = true }) {
-                Text("Show actions")
-            }
-            Button(onClick = { open(UserGrid) }) {
-                Text("Grid list")
-            }
-            Button(onClick = { open(UserStaggeredGrid) }) {
-                Text("Staggered grid list")
-            }
-            Button(onClick = { open(UserTableDetail(1)) }) {
-                Text("Table detail")
-            }
-            Button(onClick = { open(Components) }) {
-                Text("Components")
+            Column(
+                modifier = Modifier.padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Text("Material 3 Expressive")
+                Button(onClick = { showActions = true }) {
+                    Text("Show actions")
+                }
+                Button(onClick = { open(UserGrid) }) {
+                    Text("Grid list")
+                }
+                Button(onClick = { open(UserStaggeredGrid) }) {
+                    Text("Staggered grid list")
+                }
+                Button(onClick = { open(UserTableDetail(1)) }) {
+                    Text("Table detail")
+                }
+                Button(onClick = { open(Components) }) {
+                    Text("Components")
+                }
             }
         }
-    }
 
-    if (showActions) {
-        ActionSheet(
-            title = "Actions",
-            actions = listOf("Show dialog", "Dismiss"),
-            onAction = { index ->
-                showActions = false
-                showDialog = index == 0
-            },
-            onDismiss = { showActions = false },
-        )
-    }
+        if (showActions) {
+            ActionSheet(
+                title = "Actions",
+                actions = listOf("Show dialog", "Dismiss"),
+                onAction = { index ->
+                    showActions = false
+                    showDialog = index == 0
+                },
+                onDismiss = { showActions = false },
+            )
+        }
 
-    if (showDialog) {
-        AlertDialog(
-            onDismissRequest = { showDialog = false },
-            title = { Text("Genos") },
-            text = { Text("Material 3 dialog") },
-            confirmButton = {
-                TextButton(onClick = { showDialog = false }) {
-                    Text("OK")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDialog = false }) {
-                    Text("Cancel")
-                }
-            },
-        )
+        if (showDialog) {
+            AlertDialog(
+                onDismissRequest = { showDialog = false },
+                title = { Text("Genos") },
+                text = { Text("Material 3 dialog") },
+                confirmButton = {
+                    TextButton(onClick = { showDialog = false }) {
+                        Text("OK")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showDialog = false }) {
+                        Text("Cancel")
+                    }
+                },
+            )
+        }
     }
-}

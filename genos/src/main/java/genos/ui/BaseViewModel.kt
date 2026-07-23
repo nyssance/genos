@@ -23,30 +23,31 @@ import retrofit2.HttpException
 class BaseViewModel<Data>(
     private val repository: IRepository<Data>,
 ) : ViewModel() {
-    private val refreshes = MutableSharedFlow<Unit>(
-        extraBufferCapacity = 1,
-    )
-
-    val uiState = refreshes
-        .onStart { emit(Unit) }
-        .transformLatest {
-            emit(UiState.Loading)
-            try {
-                emit(UiState.Success(repository.load()))
-            } catch (cause: CancellationException) {
-                throw cause
-            } catch (cause: Throwable) {
-                if ((cause as? HttpException)?.code() == 401) {
-                    Global.onUnauthorized()
-                }
-                emit(UiState.Error(cause))
-            }
-        }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = UiState.Loading,
+    private val refreshes =
+        MutableSharedFlow<Unit>(
+            extraBufferCapacity = 1,
         )
+
+    val uiState =
+        refreshes
+            .onStart { emit(Unit) }
+            .transformLatest {
+                emit(UiState.Loading)
+                try {
+                    emit(UiState.Success(repository.load()))
+                } catch (cause: CancellationException) {
+                    throw cause
+                } catch (cause: Throwable) {
+                    if ((cause as? HttpException)?.code() == 401) {
+                        Global.onUnauthorized()
+                    }
+                    emit(UiState.Error(cause))
+                }
+            }.stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = UiState.Loading,
+            )
 
     fun refresh() {
         refreshes.tryEmit(Unit)

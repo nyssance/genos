@@ -26,33 +26,34 @@ private val Context.settingsDataStore by preferencesDataStore(name = "settings")
 private val notificationsEnabledKey = booleanPreferencesKey("notifications_enabled")
 
 @Composable
-fun SettingsScreen(navigateBack: (() -> Unit)? = null) = Screen(
-    title = "Settings",
-    navigateBack = navigateBack,
-) { padding ->
-    val context = LocalContext.current
-    val coroutineScope = rememberCoroutineScope()
-    val preferences by context.settingsDataStore.data.collectAsStateWithLifecycle(
-        initialValue = emptyPreferences(),
-    )
-    val notificationsEnabled = preferences[notificationsEnabledKey] ?: false
+fun SettingsScreen(navigateBack: (() -> Unit)? = null) =
+    Screen(
+        title = "Settings",
+        navigateBack = navigateBack,
+    ) { padding ->
+        val context = LocalContext.current
+        val coroutineScope = rememberCoroutineScope()
+        val preferences by context.settingsDataStore.data.collectAsStateWithLifecycle(
+            initialValue = emptyPreferences(),
+        )
+        val notificationsEnabled = preferences[notificationsEnabledKey] ?: false
 
-    Column(modifier = Modifier.padding(padding)) {
-        ListItem(
-            trailingContent = {
-                Switch(
-                    checked = notificationsEnabled,
-                    onCheckedChange = { enabled ->
-                        coroutineScope.launch {
-                            context.settingsDataStore.edit { mutablePreferences ->
-                                mutablePreferences[notificationsEnabledKey] = enabled
+        Column(modifier = Modifier.padding(padding)) {
+            ListItem(
+                trailingContent = {
+                    Switch(
+                        checked = notificationsEnabled,
+                        onCheckedChange = { enabled ->
+                            coroutineScope.launch {
+                                context.settingsDataStore.edit { mutablePreferences ->
+                                    mutablePreferences[notificationsEnabledKey] = enabled
+                                }
                             }
-                        }
-                    },
-                )
-            },
-        ) {
-            Text("Notifications")
+                        },
+                    )
+                },
+            ) {
+                Text("Notifications")
+            }
         }
     }
-}

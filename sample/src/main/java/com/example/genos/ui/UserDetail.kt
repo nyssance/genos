@@ -25,9 +25,10 @@ fun UserDetailScreen(
     navigateBack = navigateBack,
 ) { user, padding ->
     Column(
-        modifier = Modifier
-            .padding(padding)
-            .padding(24.dp),
+        modifier =
+            Modifier
+                .padding(padding)
+                .padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Avatar(user.image, size = 96.dp)

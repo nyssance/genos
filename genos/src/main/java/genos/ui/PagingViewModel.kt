@@ -17,18 +17,20 @@ class PagingViewModel<Item : Any>(
     pageSize: Int,
     load: suspend (page: Int) -> List<Item>,
 ) : ViewModel() {
-    val items = Pager(PagingConfig(pageSize = pageSize)) { PageSource(load) }
-        .flow
-        .cachedIn(viewModelScope)
+    val items =
+        Pager(PagingConfig(pageSize = pageSize)) { PageSource(load) }
+            .flow
+            .cachedIn(viewModelScope)
 
     companion object {
         fun <Item : Any> factory(
             pageSize: Int,
             load: suspend (page: Int) -> List<Item>,
-        ): ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                PagingViewModel(pageSize, load)
+        ): ViewModelProvider.Factory =
+            viewModelFactory {
+                initializer {
+                    PagingViewModel(pageSize, load)
+                }
             }
-        }
     }
 }

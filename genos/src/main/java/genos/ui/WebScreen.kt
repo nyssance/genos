@@ -22,9 +22,10 @@ fun WebScreen(
     ) { padding ->
         Web(
             url = url,
-            modifier = Modifier
-                .padding(padding)
-                .fillMaxSize(),
+            modifier =
+                Modifier
+                    .padding(padding)
+                    .fillMaxSize(),
         )
     }
 }

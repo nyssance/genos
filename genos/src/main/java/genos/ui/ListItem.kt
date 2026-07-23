@@ -26,9 +26,10 @@ fun ListItem(
     onClick: (() -> Unit)? = null,
 ) {
     ListItem(
-        modifier = modifier.then(
-            if (onClick == null) Modifier else Modifier.clickable(onClick = onClick),
-        ),
+        modifier =
+            modifier.then(
+                if (onClick == null) Modifier else Modifier.clickable(onClick = onClick),
+            ),
         supportingContent = subtitle?.let { { Text(it) } },
         leadingContent = leadingContent,
         trailingContent = value?.let { { Text(it) } },
@@ -48,11 +49,12 @@ fun SelectableListItem(
     leadingContent: (@Composable () -> Unit)? = null,
 ) {
     ListItem(
-        modifier = modifier.selectable(
-            selected = selected,
-            onClick = onSelect,
-            role = Role.Checkbox,
-        ),
+        modifier =
+            modifier.selectable(
+                selected = selected,
+                onClick = onSelect,
+                role = Role.Checkbox,
+            ),
         supportingContent = subtitle?.let { { Text(it) } },
         leadingContent = leadingContent,
         trailingContent = value?.let { { Text(it) } },
@@ -70,9 +72,10 @@ fun CardListItem(
     leadingContent: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
 ) {
-    val cardModifier = modifier
-        .fillMaxWidth()
-        .padding(horizontal = 16.dp, vertical = 8.dp)
+    val cardModifier =
+        modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     val content: @Composable ColumnScope.() -> Unit = {
         ListItem(
             supportingContent = subtitle?.let { { Text(it) } },
