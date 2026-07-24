@@ -3,7 +3,9 @@
 
 package genos.repository
 
+import androidx.paging.PagingConfig
 import androidx.paging.PagingSource
+import androidx.paging.PagingState
 import genos.Global
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
@@ -66,4 +68,24 @@ class PageSourceTest {
             assertTrue(result is PagingSource.LoadResult.Error)
             assertTrue(unauthorized)
         }
+
+    @Test
+    fun refreshKeyIsThePageAroundTheAnchor() {
+        val source = PageSource<String> { emptyList() }
+        val state =
+            PagingState(
+                pages =
+                    listOf(
+                        PagingSource.LoadResult.Page(
+                            data = listOf("a", "b"),
+                            prevKey = null,
+                            nextKey = 2,
+                        ),
+                    ),
+                anchorPosition = 1,
+                config = PagingConfig(pageSize = Global.listPageSize),
+                leadingPlaceholderCount = 0,
+            )
+        assertEquals(1, source.getRefreshKey(state))
+    }
 }

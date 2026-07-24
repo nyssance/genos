@@ -25,6 +25,11 @@ object Router {
         routes += Route(pattern.trim('/').split('/'), create)
     }
 
+    /** Test support: clears all registered routes. */
+    internal fun reset() {
+        routes.clear()
+    }
+
     fun resolve(uri: Uri): NavKey? {
         if (uri.scheme != Global.appScheme) {
             return null

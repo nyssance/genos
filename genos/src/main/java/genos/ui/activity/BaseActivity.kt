@@ -11,10 +11,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.expressiveLightColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation3.runtime.NavKey
 import genos.Router
 
@@ -25,16 +26,17 @@ abstract class BaseActivity : ComponentActivity() {
     @Composable
     protected abstract fun Content()
 
-    /** Material 3 Expressive by default; branded apps override this. */
+    /** Material You dynamic color by default (the official recommendation); branded apps override this. */
     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     protected open fun Theme(content: @Composable () -> Unit) {
+        val context = LocalContext.current
         MaterialExpressiveTheme(
             colorScheme =
                 if (isSystemInDarkTheme()) {
-                    darkColorScheme()
+                    dynamicDarkColorScheme(context)
                 } else {
-                    expressiveLightColorScheme()
+                    dynamicLightColorScheme(context)
                 },
             content = content,
         )

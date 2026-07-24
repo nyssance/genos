@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2020-2026 NY <nyssance@icloud.com>
 // SPDX-License-Identifier: Apache-2.0
 
+import org.gradle.kotlin.dsl.support.serviceOf
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.compose)
@@ -22,6 +24,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+}
+
+// Robolectric's bytecode instrumentation (ASM) cannot read JDK 26 class files yet,
+// so unit tests run on a JDK 21 toolchain (auto-provisioned via foojay).
+tasks.withType<Test>().configureEach {
+    javaLauncher =
+        serviceOf<JavaToolchainService>().launcherFor {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
 }
 
 dependencies {
@@ -52,6 +63,8 @@ dependencies {
     api(libs.coil.network.okhttp)
     api(libs.markdown.code)
     api(libs.markdown.m3)
+    api(libs.media3.exoplayer)
+    api(libs.media3.ui.compose)
     api(platform(libs.okhttp.bom))
     api(libs.okhttp)
     api(libs.retrofit)
@@ -59,6 +72,7 @@ dependencies {
     // Testing
     testImplementation(libs.coroutines.test)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.test.runner)
 }
@@ -69,7 +83,7 @@ mavenPublishing {
     if (providers.gradleProperty("signingInMemoryKey").isPresent) {
         signAllPublications()
     }
-    coordinates("io.github.nyssance", "genos", "3.0.0-alpha04")
+    coordinates("io.github.nyssance", "genos", "3.0.0-alpha05")
     pom {
         name = "Genos"
         description = "A high-level Android application framework."

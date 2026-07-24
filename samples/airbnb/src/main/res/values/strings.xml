@@ -1,0 +1,7 @@
+<!--
+  SPDX-FileCopyrightText: 2020-2026 NY <nyssance@icloud.com>
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Airbnb Sample</string>
+</resources>

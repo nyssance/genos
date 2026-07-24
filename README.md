@@ -6,7 +6,6 @@
 👊 Genos makes it easy to build better Android applications quickly and with less application code.
 
 - [Genos for iOS](https://github.com/nyssance/GenosSwift)
-- [Genos Samples](https://github.com/nyssance/genos-samples)
 
 ## Philosophy
 
@@ -45,7 +44,7 @@ instead of assembling and versioning the stack again.
 
 ```kotlin
 dependencies {
-    implementation("io.github.nyssance:genos:3.0.0-alpha04")
+    implementation("io.github.nyssance:genos:3.0.0-alpha05")
 }
 ```
 
@@ -138,7 +137,7 @@ Deep links follow the same vocabulary:
 
 ```kotlin
 fun router() {
-    Global.APP_SCHEME = "genos-sample"
+    Global.appScheme = "genos-sample"
     Router.route("users") { Users }
     Router.route("users/{username}") { UserDetail(requireNotNull(it["username"])) }
 }
@@ -148,7 +147,7 @@ fun router() {
 
 ```txt
 genos
-├── Global.kt                Global config: APP_SCHEME, AUTH, paging defaults.
+├── Global.kt                Global config: appScheme, authToken, paging defaults.
 ├── Router.kt                Deep link ↔ NavKey, convention based.
 ├── network
 │   └── Retrofit.kt          retrofit() with auth interceptor and serialization.
@@ -164,9 +163,9 @@ genos
     ├── SectionedList.kt     Sticky-header list.
     ├── ListItem.kt          ListItem, SelectableListItem, SwitchListItem, CardListItem.
     ├── MarkdownText.kt      Markdown with syntax-highlighted code blocks.
+    ├── VideoPlayer.kt       Media3 ExoPlayer playback with the official Compose surface.
     ├── SharedElements.kt    Modifier.sharedElement for cross-destination transitions.
     ├── StateLayout.kt       Public state components for custom layouts.
-    ├── ActionSheet.kt       Modal bottom sheet actions.
     ├── Placeholder.kt
     ├── Web.kt               WebView composable; WebScreen.kt adds the scaffold.
     ├── UiState.kt           Loading, Success, Error.
@@ -176,6 +175,16 @@ genos
     └── activity
         └── BaseActivity.kt  Edge-to-edge + Material 3 Expressive theme.
 ```
+
+## Samples
+
+- `samples/catalog` — component catalog on the framework's default Material You dynamic color:
+  list items, markdown, settings kit.
+- `samples/airbnb` — replica of Airbnb: adaptive list-detail, photo carousel, wishlists
+  (DataStore), brand palette.
+- `samples/instagram` — replica of Instagram: feed with stories, comments, profile grid,
+  shared element into detail.
+- `samples/tiktok` — replica of TikTok: full-screen vertical video pager on `VideoPlayer`.
 
 ## Vendor
 
