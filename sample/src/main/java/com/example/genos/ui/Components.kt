@@ -16,10 +16,12 @@ import genos.ui.ListSection
 import genos.ui.Screen
 import genos.ui.SectionedList
 import genos.ui.SelectableListItem
+import genos.ui.SwitchListItem
 
 private enum class Component {
     Default,
     Selectable,
+    Switch,
     Card,
 }
 
@@ -55,6 +57,14 @@ fun ComponentsScreen(navigateBack: (() -> Unit)? = null) =
                         title = "Selectable",
                         selected = selected,
                         onSelect = { selected = !selected },
+                    )
+                }
+
+                Component.Switch -> {
+                    SwitchListItem(
+                        title = "Switch",
+                        checked = selected,
+                        onCheckedChange = { selected = it },
                     )
                 }
 

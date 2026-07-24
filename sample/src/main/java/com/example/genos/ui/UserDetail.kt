@@ -14,6 +14,9 @@ import androidx.compose.ui.unit.dp
 import com.example.genos.api
 import genos.ui.Avatar
 import genos.ui.DetailScreen
+import genos.ui.ListGroup
+import genos.ui.ListItem
+import genos.ui.sharedElement
 
 @Composable
 fun UserDetailScreen(
@@ -29,11 +32,14 @@ fun UserDetailScreen(
             Modifier
                 .padding(padding)
                 .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Avatar(user.image, size = 96.dp)
+        Avatar(user.image, size = 96.dp, modifier = Modifier.sharedElement("avatar-${user.id}"))
         Text(user.username, fontWeight = FontWeight.Bold)
-        Text("${user.firstName} ${user.lastName}")
-        Text(user.email)
+        ListGroup(title = "Profile") {
+            item { ListItem(title = "Name", value = "${user.firstName} ${user.lastName}") }
+            item { ListItem(title = "ID", value = user.id.toString()) }
+            item { ListItem(title = "Email", value = user.email) }
+        }
     }
 }

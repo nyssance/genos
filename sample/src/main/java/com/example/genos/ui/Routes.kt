@@ -27,17 +27,12 @@ data object Users : NavKey
 data object UserGrid : NavKey
 
 @Serializable
-data object UserStaggeredGrid : NavKey
-
-@Serializable
 data class UserDetail(
     val id: Long,
 ) : NavKey
 
 @Serializable
-data class UserTableDetail(
-    val id: Long,
-) : NavKey
+data object MarkdownDemo : NavKey
 
 @Serializable
 data object Components : NavKey

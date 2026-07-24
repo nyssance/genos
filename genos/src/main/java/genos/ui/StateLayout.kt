@@ -25,10 +25,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nyssance.genos.R
 
-// Loading/error states scroll vertically: PullToRefreshBox's gesture needs scrollable content.
+// Public building blocks for custom-layout screens: pair them with
+// rememberPagingItems and Screen when ListScreen's column layout doesn't fit.
+// Full-screen states scroll vertically because PullToRefreshBox's gesture
+// needs scrollable content.
 
+/** Fills the viewport and centers its content; the container for full-screen states. */
 @Composable
-internal fun Centered(content: @Composable () -> Unit) {
+fun Centered(content: @Composable () -> Unit) {
     Column(
         modifier =
             Modifier
@@ -41,16 +45,18 @@ internal fun Centered(content: @Composable () -> Unit) {
     }
 }
 
+/** Full-screen loading state. */
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-internal fun Loading() {
+fun Loading() {
     Centered {
         LoadingIndicator()
     }
 }
 
+/** Full-screen error state with a retry action. */
 @Composable
-internal fun LoadError(
+fun LoadError(
     cause: Throwable,
     retry: () -> Unit,
 ) {
@@ -62,11 +68,12 @@ internal fun LoadError(
     }
 }
 
-// Append-phase loading/error rows live inside lazy items: no fillMaxSize, no nested scrolling.
+// Append-phase rows live inside lazy items: no fillMaxSize, no nested scrolling.
 
+/** Append-phase loading row for lazy layouts. */
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-internal fun AppendLoading() {
+fun AppendLoading() {
     Row(
         modifier =
             Modifier
@@ -78,8 +85,9 @@ internal fun AppendLoading() {
     }
 }
 
+/** Append-phase error row with a retry action for lazy layouts. */
 @Composable
-internal fun AppendError(
+fun AppendError(
     cause: Throwable,
     retry: () -> Unit,
 ) {

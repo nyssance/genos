@@ -8,13 +8,20 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Card
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+
+// Containers are transparent so rows inherit their host background — plain
+// surfaces and ListGroup's rounded stacks alike.
 
 @Composable
 fun ListItem(
@@ -30,6 +37,7 @@ fun ListItem(
             modifier.then(
                 if (onClick == null) Modifier else Modifier.clickable(onClick = onClick),
             ),
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         supportingContent = subtitle?.let { { Text(it) } },
         leadingContent = leadingContent,
         trailingContent = value?.let { { Text(it) } },
@@ -55,9 +63,36 @@ fun SelectableListItem(
                 onClick = onSelect,
                 role = Role.Checkbox,
             ),
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         supportingContent = subtitle?.let { { Text(it) } },
         leadingContent = leadingContent,
         trailingContent = value?.let { { Text(it) } },
+    ) {
+        Text(title)
+    }
+}
+
+/** Settings row with a trailing switch; the whole row toggles. */
+@Composable
+fun SwitchListItem(
+    title: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    leadingContent: (@Composable () -> Unit)? = null,
+) {
+    ListItem(
+        modifier =
+            modifier.toggleable(
+                value = checked,
+                onValueChange = onCheckedChange,
+                role = Role.Switch,
+            ),
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        supportingContent = subtitle?.let { { Text(it) } },
+        leadingContent = leadingContent,
+        trailingContent = { Switch(checked = checked, onCheckedChange = null) },
     ) {
         Text(title)
     }

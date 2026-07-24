@@ -18,6 +18,8 @@ import com.example.genos.ui.Discover
 import com.example.genos.ui.DiscoverScreen
 import com.example.genos.ui.Help
 import com.example.genos.ui.Home
+import com.example.genos.ui.MarkdownDemo
+import com.example.genos.ui.MarkdownDemoScreen
 import com.example.genos.ui.Me
 import com.example.genos.ui.MeScreen
 import com.example.genos.ui.Message
@@ -29,11 +31,8 @@ import com.example.genos.ui.UserDetailScreen
 import com.example.genos.ui.UserGrid
 import com.example.genos.ui.UserGridScreen
 import com.example.genos.ui.UserListScreen
-import com.example.genos.ui.UserStaggeredGrid
-import com.example.genos.ui.UserStaggeredGridScreen
-import com.example.genos.ui.UserTableDetail
-import com.example.genos.ui.UserTableDetailScreen
 import com.example.genos.ui.Users
+import genos.Router
 import genos.ui.GenosApp
 import genos.ui.Placeholder
 import genos.ui.Tab
@@ -100,16 +99,8 @@ class MainActivity : BaseActivity() {
                     backStack.add(UserDetail(it.id))
                 }
             }
-            entry<UserStaggeredGrid> {
-                UserStaggeredGridScreen(
-                    title = "Staggered grid",
-                    navigateBack = { backStack.removeLastOrNull() },
-                ) {
-                    backStack.add(UserDetail(it.id))
-                }
-            }
-            entry<UserTableDetail> { key ->
-                UserTableDetailScreen(key.id) { backStack.removeLastOrNull() }
+            entry<MarkdownDemo> {
+                MarkdownDemoScreen { backStack.removeLastOrNull() }
             }
             entry<Components> {
                 ComponentsScreen { backStack.removeLastOrNull() }

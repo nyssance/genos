@@ -45,7 +45,7 @@ instead of assembling and versioning the stack again.
 
 ```kotlin
 dependencies {
-    implementation("io.github.nyssance:genos:3.0.0-alpha03")
+    implementation("io.github.nyssance:genos:3.0.0-alpha04")
 }
 ```
 
@@ -69,10 +69,12 @@ fun UserListScreen(title: String, onOpenUser: (User) -> Unit) = ListScreen(
 }
 ```
 
-`layout = ListLayout.Grid(2)` or `ListLayout.StaggeredGrid(2)` switches the same screen to
-official lazy grid layouts. `ListItem`, `SelectableListItem` and `CardListItem` cover the
-default, selectable and card rows with official Material 3 components. `SectionedList`
-covers grouped lists.
+`ListItem`, `SelectableListItem`, `SwitchListItem` and `CardListItem` cover the default,
+selectable, switch and card rows with official Material 3 components. `ListGroup` renders
+the Material 3 Expressive grouped rounded stack (the Pixel Settings pattern), and
+`SectionedList` covers sticky-header lists. For custom layouts (grids etc.) compose the
+building blocks yourself: `rememberPagingItems` for the data, `Screen` for the scaffold,
+and the public state components.
 
 ## Detail
 
@@ -87,7 +89,9 @@ fun UserDetailScreen(username: String, navigateBack: (() -> Unit)? = null) = Det
 }
 ```
 
-`TableDetail` provides the original section-and-row detail presentation.
+Screens collapse their large titles on scroll, and marking any element with
+`Modifier.sharedElement(key)` in two destinations makes it fly between them during
+navigation (Navigation 3 scene shared elements).
 
 ## Navigation
 
@@ -146,8 +150,6 @@ fun router() {
 genos
 ├── Global.kt                Global config: APP_SCHEME, AUTH, paging defaults.
 ├── Router.kt                Deep link ↔ NavKey, convention based.
-├── model
-│   └── Item.kt              Table row: title, value, onClick.
 ├── network
 │   └── Retrofit.kt          retrofit() with auth interceptor and serialization.
 ├── repository
@@ -156,11 +158,14 @@ genos
 │   └── PageSource.kt        Page-number PagingSource for REST list endpoints.
 └── ui
     ├── App.kt               GenosApp: NavigationSuiteScaffold + Navigation 3 shell.
-    ├── ListScreen.kt        REST list screen: column, grid, staggered grid.
+    ├── ListScreen.kt        REST list screen with paging and states.
     ├── DetailScreen.kt      REST detail screen.
-    ├── TableDetail.kt       Section-and-row detail presentation.
-    ├── SectionedList.kt     Grouped list with sticky headers.
-    ├── ListItem.kt          ListItem, SelectableListItem, CardListItem.
+    ├── ListGroup.kt         M3 Expressive grouped rounded list (Pixel Settings).
+    ├── SectionedList.kt     Sticky-header list.
+    ├── ListItem.kt          ListItem, SelectableListItem, SwitchListItem, CardListItem.
+    ├── MarkdownText.kt      Markdown with syntax-highlighted code blocks.
+    ├── SharedElements.kt    Modifier.sharedElement for cross-destination transitions.
+    ├── StateLayout.kt       Public state components for custom layouts.
     ├── ActionSheet.kt       Modal bottom sheet actions.
     ├── Placeholder.kt
     ├── Web.kt               WebView composable; WebScreen.kt adds the scaffold.

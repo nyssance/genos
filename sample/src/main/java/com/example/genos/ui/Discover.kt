@@ -45,13 +45,10 @@ fun DiscoverScreen(open: (NavKey) -> Unit) =
                     Text("Show actions")
                 }
                 Button(onClick = { open(UserGrid) }) {
-                    Text("Grid list")
+                    Text("Grid list (custom layout)")
                 }
-                Button(onClick = { open(UserStaggeredGrid) }) {
-                    Text("Staggered grid list")
-                }
-                Button(onClick = { open(UserTableDetail(1)) }) {
-                    Text("Table detail")
+                Button(onClick = { open(MarkdownDemo) }) {
+                    Text("Markdown")
                 }
                 Button(onClick = { open(Components) }) {
                     Text("Components")
