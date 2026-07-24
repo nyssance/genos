@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 
-/** 圆形头像, 对应 Genos 2 Holder 的 icon 位。 */
+/** Circular avatar; the Genos 2 Holder icon slot. */
 @Composable
 fun Avatar(
     url: String,

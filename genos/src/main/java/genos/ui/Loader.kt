@@ -10,8 +10,9 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import genos.Global
 import genos.repository.HttpRepository
 
-// ViewModel 由 Navigation 3 的 rememberViewModelStoreNavEntryDecorator 作用到当前 NavEntry:
-// 每个 back stack key 一份存储, 弹出即清理。同一界面有多份同类数据时才需要传 key 区分。
+// ViewModels are scoped to the current NavEntry by Navigation 3's
+// rememberViewModelStoreNavEntryDecorator: one store per back stack key, cleared on pop.
+// Pass a key only when one screen holds several data sets of the same type.
 
 @Composable
 fun <Item : Any> rememberPagingItems(

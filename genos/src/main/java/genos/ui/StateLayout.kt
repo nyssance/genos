@@ -25,7 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nyssance.genos.R
 
-// 加载/出错态垂直可滚动: PullToRefreshBox 的下拉手势依赖可滚动子内容。
+// Loading/error states scroll vertically: PullToRefreshBox's gesture needs scrollable content.
 
 @Composable
 internal fun Centered(content: @Composable () -> Unit) {
@@ -62,7 +62,7 @@ internal fun LoadError(
     }
 }
 
-// 列表尾部(append)加载/失败行: 放在 lazy item 里, 禁止 fillMaxSize/嵌套滚动。
+// Append-phase loading/error rows live inside lazy items: no fillMaxSize, no nested scrolling.
 
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

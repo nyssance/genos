@@ -9,7 +9,7 @@ import genos.Global
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
 
-/** 通用页码分页源: REST 列表端点只需提供 `(page) -> List<Item>`。 */
+/** Generic page-number PagingSource: a REST list endpoint only provides `(page) -> List<Item>`. */
 class PageSource<Item : Any>(
     private val load: suspend (page: Int) -> List<Item>,
 ) : PagingSource<Int, Item>() {

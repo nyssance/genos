@@ -12,7 +12,7 @@ import genos.ui.ListItem
 import genos.ui.ListLayout
 import genos.ui.ListScreen
 
-// 一个 REST 列表界面 = 端点 + 条目标识 + 渲染 + 点击, 其余全归框架。
+// A REST list screen: endpoint, item identity, rendering and click — the framework owns the rest.
 
 @Composable
 fun UserListScreen(

@@ -11,6 +11,6 @@ object Global {
     var listStartPage = 1
     var listPageSize = 30
 
-    /** 任意界面加载遇 401 时回调, app 在此弹登录(对应 Genos 2 的 showLoginUI)。 */
+    /** Invoked whenever any screen load hits a 401; show your sign-in UI here (Genos 2's showLoginUI). */
     var onUnauthorized: () -> Unit = {}
 }

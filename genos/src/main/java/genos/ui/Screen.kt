@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.nyssance.genos.R
 
-/** 通用界面脚手架: 标题栏 + 可选返回 + 系统栏 insets, 自定义内容界面套它防止顶进状态栏。 */
+/** Generic screen scaffold: title bar, optional back and system bar insets; wrap custom screens in it so content stays below the status bar. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Screen(

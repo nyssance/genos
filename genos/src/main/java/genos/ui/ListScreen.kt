@@ -36,7 +36,7 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import com.nyssance.genos.R
 
-/** 列表布局: 对应 Genos 2 的 List / GridViewList / StaggeredGridViewList。 */
+/** List layouts, matching Genos 2's List / GridViewList / StaggeredGridViewList. */
 sealed interface ListLayout {
     data object Column : ListLayout
 
@@ -50,9 +50,9 @@ sealed interface ListLayout {
 }
 
 /**
- * REST 列表界面 = 一个端点 + 填空:
- * `load`(端点) / `key`(条目标识) / `onOpenItem`(点击) / `itemContent`(渲染)。
- * 分页、下拉刷新、加载态、错误重试全部由框架处理。
+ * A REST list screen is one endpoint plus blanks: `load` (endpoint), `key` (item
+ * identity), `onOpenItem` (click) and `itemContent` (rendering). Paging, pull to
+ * refresh, loading states and error retry are all handled by the framework.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

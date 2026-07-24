@@ -45,7 +45,7 @@ instead of assembling and versioning the stack again.
 
 ```kotlin
 dependencies {
-    implementation("io.github.nyssance:genos:3.0.0-alpha02")
+    implementation("io.github.nyssance:genos:3.0.0-alpha03")
 }
 ```
 

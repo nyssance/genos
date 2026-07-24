@@ -6,7 +6,7 @@ package com.example.genos.ui
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
-// 界面 ↔ 深链 ↔ REST 端点同构的唯一路由词表。
+// The single routing vocabulary shared by screens, deep links and REST endpoints.
 
 @Serializable
 data object Home : NavKey

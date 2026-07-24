@@ -32,10 +32,11 @@ data class Tab(
 )
 
 /**
- * 应用骨架: NavigationSuiteScaffold(底栏/侧栏自适应) + Navigation 3。
- * 每个 Tab 一条 NavBackStack(进程重建自动恢复), ViewModel 按 NavEntry 作用域,
- * ListDetailSceneStrategy 在宽屏自动双栏。
- * `entries` 里用 `entry<Key> { }` 声明界面, 用传入的 backStack 增删 key 即导航。
+ * The app shell: NavigationSuiteScaffold (adaptive bottom bar / rail) + Navigation 3.
+ * One NavBackStack per tab (restored across process death), ViewModels scoped per NavEntry,
+ * ListDetailSceneStrategy renders two panes automatically on wide screens.
+ * Declare screens with `entry<Key> { }` inside `entries`; navigation is adding and
+ * removing keys on the provided backStack.
  */
 @Composable
 fun GenosApp(
@@ -67,7 +68,7 @@ fun GenosApp(
     }
 }
 
-/** 单栈形态: 无底栏 app(配对/列表/详情这类线性流程)用这个重载。 */
+/** Single-stack form: use this overload for tab-less linear flows (pairing/list/detail). */
 @Composable
 fun GenosApp(
     startKey: NavKey,

@@ -19,13 +19,13 @@ import androidx.navigation3.runtime.NavKey
 import genos.Router
 
 abstract class BaseActivity : ComponentActivity() {
-    /** 深链解析结果, 冷启动与运行中(onNewIntent, 需 manifest singleTop)都会更新; 直接传给 GenosApp 的 deepLink。 */
+    /** Resolved deep link, updated on cold start and at runtime (onNewIntent, requires manifest singleTop); pass straight to GenosApp's deepLink. */
     protected val deepLink = mutableStateOf<NavKey?>(null)
 
     @Composable
     protected abstract fun Content()
 
-    /** 默认 Material 3 Expressive; 有品牌主题的 app 覆写此方法。 */
+    /** Material 3 Expressive by default; branded apps override this. */
     @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     protected open fun Theme(content: @Composable () -> Unit) {

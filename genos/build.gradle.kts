@@ -25,44 +25,51 @@ android {
 }
 
 dependencies {
-    val composeBom = platform(libs.compose.bom)
-    api(composeBom)
+    // Compose foundation
+    api(platform(libs.compose.bom))
     api(libs.activity.compose)
+    api(libs.compose.icons)
     api(libs.compose.material3)
     api(libs.compose.material3.adaptive)
     api(libs.compose.material3.adaptive.layout)
     api(libs.compose.material3.adaptive.navigation3)
     api(libs.compose.material3.navigation.suite)
-    api(libs.compose.icons)
+    api(libs.compose.tooling.preview)
     api(libs.compose.ui)
+    // AndroidX architecture
+    api(libs.datastore.preferences)
     api(libs.lifecycle.runtime.compose)
     api(libs.lifecycle.viewmodel.compose)
     api(libs.lifecycle.viewmodel.navigation3)
     api(libs.navigation3.runtime)
     api(libs.navigation3.ui)
     api(libs.paging.compose)
+    // Kotlin ecosystem
+    api(libs.serialization.json)
+    implementation(libs.coroutines.android)
+    // Third party
     api(libs.coil.compose)
     api(libs.coil.network.okhttp)
-    api(libs.datastore.preferences)
-    api(libs.serialization.json)
+    api(libs.markdown.code)
+    api(libs.markdown.m3)
     api(platform(libs.okhttp.bom))
     api(libs.okhttp)
     api(libs.retrofit)
     api(libs.retrofit.serialization)
-    implementation(libs.coroutines.android)
-    testImplementation(libs.junit)
+    // Testing
     testImplementation(libs.coroutines.test)
+    testImplementation(libs.junit)
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.test.runner)
 }
 
 mavenPublishing {
     publishToMavenCentral()
-    // Central 正式发布需要签名; 本地开发(publishToMavenLocal)没配密钥时跳过
+    // Central releases must be signed; skipped for local dev (publishToMavenLocal) without keys
     if (providers.gradleProperty("signingInMemoryKey").isPresent) {
         signAllPublications()
     }
-    coordinates("io.github.nyssance", "genos", "3.0.0-alpha02")
+    coordinates("io.github.nyssance", "genos", "3.0.0-alpha03")
     pom {
         name = "Genos"
         description = "A high-level Android application framework."

@@ -23,8 +23,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nyssance.genos.R
 
 /**
- * REST 详情界面 = 一个端点 + 填空: `load`(端点) / `content`(渲染)。
- * 加载态、错误重试、刷新由框架处理。
+ * A REST detail screen is one endpoint plus blanks: `load` (endpoint) and `content`
+ * (rendering). Loading, error retry and refresh are handled by the framework.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

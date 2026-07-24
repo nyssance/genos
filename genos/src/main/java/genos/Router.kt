@@ -7,8 +7,8 @@ import android.net.Uri
 import androidx.navigation3.runtime.NavKey
 
 /**
- * 深链路由: `scheme://users/{username}` ↔ NavKey ↔ REST 端点三者同构。
- * Navigation 3 不内置深链, 由 Genos 以注册式约定打通。
+ * Deep link routing: `scheme://users/{username}` ↔ NavKey ↔ REST endpoint, one vocabulary.
+ * Navigation 3 has no built-in deep links; Genos wires them up by convention.
  */
 object Router {
     private class Route(

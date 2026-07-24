@@ -26,7 +26,7 @@ data class Section(
     val rows: List<Item>,
 )
 
-/** 分组表格详情, 对应 iOS 的 grouped table / Genos 2 的 TableViewDetail。 */
+/** Section-and-row detail, matching iOS grouped tables and Genos 2's TableViewDetail. */
 @Composable
 fun TableDetail(
     sections: List<Section>,
