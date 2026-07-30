@@ -28,13 +28,22 @@ class BaseViewModel<Data>(
             extraBufferCapacity = 1,
         )
 
+    private var lastSuccess: UiState.Success<Data>? = null
+
+    /**
+     * Loading is only shown before the first data arrives; once a Success exists, every
+     * reload — an explicit [refresh] or the WhileSubscribed restart when the screen is
+     * revisited — keeps showing the previous data while fetching silently, instead of
+     * flashing Loading and discarding it. An Error still replaces the content; a refresh
+     * from the error state again starts from the previous data.
+     */
     val uiState =
         refreshes
             .onStart { emit(Unit) }
             .transformLatest {
-                emit(UiState.Loading)
+                emit(lastSuccess ?: UiState.Loading)
                 try {
-                    emit(UiState.Success(repository.load()))
+                    emit(UiState.Success(repository.load()).also { lastSuccess = it })
                 } catch (cause: CancellationException) {
                     throw cause
                 } catch (cause: Throwable) {

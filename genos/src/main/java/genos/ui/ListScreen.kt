@@ -16,6 +16,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -26,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.paging.LoadState
+import androidx.paging.compose.itemKey
 import com.nyssance.genos.R
 
 /**
@@ -46,7 +48,13 @@ fun <Item : Any> ListScreen(
     onOpenItem: (Item) -> Unit,
     modifier: Modifier = Modifier,
     navigateBack: (() -> Unit)? = null,
-    empty: @Composable () -> Unit = {},
+    empty: @Composable () -> Unit = {
+        Text(
+            text = stringResource(R.string.genos_empty),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    },
     itemContent: @Composable (Item) -> Unit,
 ) {
     val items = rememberPagingItems(load = load)
@@ -105,7 +113,8 @@ fun <Item : Any> ListScreen(
                             LazyColumn(modifier = Modifier.fillMaxSize()) {
                                 items(
                                     count = items.itemCount,
-                                    key = { index -> items[index]?.let(key) ?: index },
+                                    // itemKey peeks without triggering page loads and falls back to the index.
+                                    key = items.itemKey(key),
                                 ) { index ->
                                     items[index]?.let { value ->
                                         Box(

@@ -8,8 +8,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -60,5 +63,32 @@ class BaseViewModelTest {
                 }
             viewModel.refresh()
             assertEquals(UiState.Success("loaded"), success.await())
+        }
+
+    @Test
+    fun refreshKeepsPreviousDataInsteadOfLoading() =
+        runTest(dispatcher) {
+            var attempts = 0
+            val viewModel =
+                BaseViewModel(
+                    IRepository {
+                        attempts += 1
+                        "load $attempts"
+                    },
+                )
+            val states = mutableListOf<UiState<String>>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+                viewModel.uiState.toList(states)
+            }
+            advanceUntilIdle()
+            assertEquals(listOf(UiState.Loading, UiState.Success("load 1")), states)
+
+            // A reload with data on screen refreshes silently: no Loading in between.
+            viewModel.refresh()
+            advanceUntilIdle()
+            assertEquals(
+                listOf(UiState.Loading, UiState.Success("load 1"), UiState.Success("load 2")),
+                states,
+            )
         }
 }

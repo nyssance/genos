@@ -7,6 +7,8 @@ import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import genos.Global
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 
 /** Generic page-number PagingSource: a REST list endpoint only provides `(page) -> List<Item>`. */
@@ -26,7 +28,10 @@ class PageSource<Item : Any>(
             throw cause
         } catch (cause: Exception) {
             if ((cause as? HttpException)?.code() == 401) {
-                Global.onUnauthorized()
+                // Paging calls load on an IO thread; onUnauthorized promises the main thread.
+                withContext(Dispatchers.Main) {
+                    Global.onUnauthorized()
+                }
             }
             LoadResult.Error(cause)
         }

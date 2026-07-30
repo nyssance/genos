@@ -35,6 +35,16 @@ fun Web(
                         ) {
                             canGoBack = view.canGoBack()
                         }
+
+                        // SPAs navigate via pushState without a page load; this is the
+                        // callback that sees every history change.
+                        override fun doUpdateVisitedHistory(
+                            view: WebView,
+                            url: String?,
+                            isReload: Boolean,
+                        ) {
+                            canGoBack = view.canGoBack()
+                        }
                     }
                 loadUrl(url)
                 webView = this

@@ -4,6 +4,40 @@ All notable changes to Genos are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [3.0.0-alpha06] - 2026-07-30
+
+### Added
+
+- `retrofit()`: `tokenProvider` (per-request dynamic token, defaulting to
+  `Global.authToken`) and `onUnauthorizedRetry` (an `okhttp3.Authenticator` — return
+  `true` after refreshing to retry once; `priorResponse` guards against loops).
+  `client` is nullable; omit it for the shared default.
+- `genos.ui.DeepLink`: one-shot deep-link events — the same `NavKey` delivered twice
+  navigates twice, and a link tapped after its page was popped works again.
+- `ListScreen` `empty` slot defaults to a minimal placeholder (`genos_empty`) instead
+  of a blank screen.
+- `Tab` and `ListSection` are `@Immutable`; `Global` mutable fields are `@Volatile`.
+
+### Changed
+
+- **Breaking:** `BaseActivity.deepLink` is `MutableState<DeepLink?>` and the
+  `GenosApp` `deepLink` parameter is `DeepLink?` (the typical `deepLink.value`
+  pass-through is source-compatible).
+- `BaseViewModel`: refresh and WhileSubscribed re-subscription keep the previous data
+  instead of flashing `Loading`.
+- `VideoPlayer`: created inside `DisposableEffect`, pauses on `ON_STOP`, resumes on
+  `ON_START`, releases on dispose.
+- `Global.onUnauthorized` is dispatched on the main thread; the threading contract is
+  documented.
+- `ListScreen` keys rows with paging-compose `itemKey`; `Web` tracks SPA history via
+  `doUpdateVisitedHistory`.
+
+### Fixed
+
+- Multi-tab back stacks are keyed by `tab.key`, so slots no longer shuffle if the tab
+  list changes.
+- Launch intents are no longer re-consumed after rotation/recreation.
+
 ## [3.0.0-alpha05] - 2026-07-24
 
 ### Added

@@ -7,18 +7,32 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import genos.Global
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import retrofit2.HttpException
 import retrofit2.Response
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class PageSourceTest {
+    @Before
+    fun setUp() {
+        // PageSource delivers Global.onUnauthorized on Dispatchers.Main.
+        Dispatchers.setMain(StandardTestDispatcher())
+    }
+
     @After
     fun tearDown() {
+        Dispatchers.resetMain()
         Global.onUnauthorized = {}
     }
 
