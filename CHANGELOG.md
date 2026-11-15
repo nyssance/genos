@@ -6,6 +6,14 @@ All notable changes to Genos are documented in this file. The format follows
 
 ## [Unreleased]
 
+## [3.0.0-alpha08] - 2026-11-16
+
+### Added
+
+- API reference generated with Dokka and published to GitHub Pages; the javadoc jar on
+  Maven Central now carries the Dokka HTML.
+- Kover line coverage report in CI.
+
 ## [3.0.0-alpha07] - 2026-11-16
 
 ### Added
