@@ -16,4 +16,4 @@ jobs:
           java-version: 27
       - uses: gradle/actions/setup-gradle@v6
       # build = Spotless, lint, unit tests and debug/release assembly of the library and samples
-      - run: ./gradlew build
+      - run: ./gradlew build :genos:koverXmlReportDebug

@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.maven.publish)
     alias(libs.plugins.serialization)
     alias(libs.plugins.baselineprofile)
+    alias(libs.plugins.dokka)
+    alias(libs.plugins.kover)
 }
 
 android {
