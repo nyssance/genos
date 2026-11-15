@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 
 @Composable
-fun Web(
+public fun Web(
     url: String,
     modifier: Modifier = Modifier,
 ) {

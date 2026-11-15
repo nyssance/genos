@@ -14,13 +14,14 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import retrofit2.HttpException
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class BaseViewModel<Data>(
+public class BaseViewModel<Data> internal constructor(
     private val repository: IRepository<Data>,
 ) : ViewModel() {
     private val refreshes =
@@ -37,7 +38,7 @@ class BaseViewModel<Data>(
      * flashing Loading and discarding it. An Error still replaces the content; a refresh
      * from the error state again starts from the previous data.
      */
-    val uiState =
+    public val uiState: StateFlow<UiState<Data>> =
         refreshes
             .onStart { emit(Unit) }
             .transformLatest {
@@ -58,11 +59,11 @@ class BaseViewModel<Data>(
                 initialValue = UiState.Loading,
             )
 
-    fun refresh() {
+    public fun refresh() {
         refreshes.tryEmit(Unit)
     }
 
-    companion object {
+    internal companion object {
         fun <Data> factory(repository: IRepository<Data>): ViewModelProvider.Factory =
             viewModelFactory {
                 initializer {

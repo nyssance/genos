@@ -10,12 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 27
       - uses: gradle/actions/setup-gradle@v6
-      - run: >
-          ./gradlew spotlessCheck :genos:testDebugUnitTest :genos:assembleDebug
-          :samples:airbnb:assembleDebug :samples:catalog:assembleDebug
-          :samples:instagram:assembleDebug :samples:tiktok:assembleDebug
+      # build = Spotless, lint, unit tests and debug/release assembly of the library and samples
+      - run: ./gradlew build

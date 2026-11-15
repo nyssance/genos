@@ -10,7 +10,7 @@ import androidx.navigation3.runtime.NavKey
  * Deep link routing: `scheme://users/{username}` ↔ NavKey ↔ REST endpoint, one vocabulary.
  * Navigation 3 has no built-in deep links; Genos wires them up by convention.
  */
-object Router {
+public object Router {
     private class Route(
         val segments: List<String>,
         val create: (parameters: Map<String, String>) -> NavKey,
@@ -18,7 +18,7 @@ object Router {
 
     private val routes = mutableListOf<Route>()
 
-    fun route(
+    public fun route(
         pattern: String,
         create: (parameters: Map<String, String>) -> NavKey,
     ) {
@@ -30,7 +30,7 @@ object Router {
         routes.clear()
     }
 
-    fun resolve(uri: Uri): NavKey? {
+    public fun resolve(uri: Uri): NavKey? {
         if (uri.scheme != Global.appScheme) {
             return null
         }

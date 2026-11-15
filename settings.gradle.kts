@@ -2,15 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google()
         mavenCentral()
         gradlePluginPortal()
     }
-}
-
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 dependencyResolutionManagement {
@@ -22,4 +19,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "genos"
-include(":genos", ":samples:airbnb", ":samples:catalog", ":samples:instagram", ":samples:tiktok")
+include(":baselineprofile", ":genos", ":samples:airbnb", ":samples:catalog", ":samples:instagram", ":samples:tiktok")

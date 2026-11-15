@@ -3,15 +3,14 @@
 
 package genos.ui
 
+import androidx.annotation.OptIn
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
@@ -19,10 +18,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.ui.compose.PlayerSurface
-import androidx.media3.ui.compose.modifiers.resizeWithContentScale
-import androidx.media3.ui.compose.state.rememberPresentationState
+import androidx.media3.ui.compose.ContentFrame
 
 /**
  * Video playback as a fill-in: give it a URL and it plays (Media3 ExoPlayer with
@@ -31,10 +29,12 @@ import androidx.media3.ui.compose.state.rememberPresentationState
  * playback so pagers can play only the current page. The player is created once
  * the composable is on screen (never leaked by an abandoned composition), pauses
  * when the lifecycle stops (background/another app), resumes with the lifecycle,
- * and is released when the composable leaves.
+ * and is released when the composable leaves. Media3's Compose UI (`ContentFrame`)
+ * is still `@UnstableApi`; the opt-in stays inside Genos.
  */
+@OptIn(UnstableApi::class)
 @Composable
-fun VideoPlayer(
+public fun VideoPlayer(
     url: String,
     modifier: Modifier = Modifier,
     playing: Boolean = true,
@@ -64,16 +64,11 @@ fun VideoPlayer(
             player?.pause()
         }
     }
-    Box(modifier.background(Color.Black), contentAlignment = Alignment.Center) {
-        player?.let { activePlayer ->
-            val presentationState = rememberPresentationState(activePlayer)
-            PlayerSurface(
-                player = activePlayer,
-                modifier = Modifier.resizeWithContentScale(contentScale, presentationState.videoSizeDp),
-            )
-            if (presentationState.coverSurface) {
-                Box(Modifier.matchParentSize().background(Color.Black))
-            }
-        }
-    }
+    // ContentFrame sizes the surface to the video with contentScale and keeps a black
+    // shutter over it until the first frame is rendered.
+    ContentFrame(
+        player = player,
+        modifier = modifier.background(Color.Black),
+        contentScale = contentScale,
+    )
 }

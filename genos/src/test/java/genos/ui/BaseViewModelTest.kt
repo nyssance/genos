@@ -3,6 +3,8 @@
 
 package genos.ui
 
+import androidx.lifecycle.viewmodel.CreationExtras
+import genos.Global
 import genos.repository.IRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -16,11 +18,14 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import retrofit2.HttpException
+import retrofit2.Response
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class BaseViewModelTest {
@@ -34,6 +39,47 @@ class BaseViewModelTest {
     @After
     fun tearDown() {
         Dispatchers.resetMain()
+        Global.onUnauthorized = {}
+    }
+
+    @Test
+    fun unauthorizedErrorsInvokeTheSignInHook() =
+        runTest(dispatcher) {
+            var signIns = 0
+            Global.onUnauthorized = { signIns++ }
+            val viewModel =
+                BaseViewModel<String>(
+                    IRepository { throw HttpException(Response.error<String>(401, "".toResponseBody())) },
+                )
+            val failure =
+                backgroundScope.async(UnconfinedTestDispatcher(testScheduler)) {
+                    viewModel.uiState.first { it is UiState.Error }
+                }
+            assertTrue(failure.await() is UiState.Error)
+            assertEquals(1, signIns)
+        }
+
+    @Test
+    fun otherErrorsDoNotInvokeTheSignInHook() =
+        runTest(dispatcher) {
+            var signIns = 0
+            Global.onUnauthorized = { signIns++ }
+            val viewModel = BaseViewModel<String>(IRepository { error("boom") })
+            val failure =
+                backgroundScope.async(UnconfinedTestDispatcher(testScheduler)) {
+                    viewModel.uiState.first { it is UiState.Error }
+                }
+            assertEquals("boom", (failure.await() as UiState.Error).cause.message)
+            assertEquals(0, signIns)
+        }
+
+    @Test
+    fun factoryCreatesAViewModelForTheRepository() {
+        val viewModel =
+            BaseViewModel
+                .factory(IRepository { "data" })
+                .create(BaseViewModel::class.java, CreationExtras.Empty)
+        assertEquals(UiState.Loading, viewModel.uiState.value)
     }
 
     @Test

@@ -27,7 +27,7 @@ import com.nyssance.genos.R
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Screen(
+public fun Screen(
     title: String,
     modifier: Modifier = Modifier,
     navigateBack: (() -> Unit)? = null,

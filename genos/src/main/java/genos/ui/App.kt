@@ -32,7 +32,7 @@ import androidx.navigation3.ui.NavDisplay
 import java.util.concurrent.atomic.AtomicLong
 
 @Immutable
-data class Tab(
+public data class Tab(
     val key: NavKey,
     val title: String,
     val icon: ImageVector,
@@ -44,7 +44,7 @@ data class Tab(
  * popped the page — is a distinct event and navigates again; modeling the deep link
  * as plain NavKey state would deduplicate it.
  */
-data class DeepLink(
+public data class DeepLink(
     val key: NavKey,
     val serial: Long = serials.getAndIncrement(),
 ) {
@@ -66,7 +66,7 @@ data class DeepLink(
  * the tab that owns the destination is the caller's job (switch tabs before emitting it).
  */
 @Composable
-fun GenosApp(
+public fun GenosApp(
     tabs: List<Tab>,
     modifier: Modifier = Modifier,
     deepLink: DeepLink? = null,
@@ -97,7 +97,7 @@ fun GenosApp(
 
 /** Single-stack form: use this overload for tab-less linear flows (pairing/list/detail). */
 @Composable
-fun GenosApp(
+public fun GenosApp(
     startKey: NavKey,
     modifier: Modifier = Modifier,
     deepLink: DeepLink? = null,

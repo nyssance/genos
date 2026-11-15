@@ -3,14 +3,14 @@
 
 package genos.ui
 
-sealed interface UiState<out Data> {
-    data object Loading : UiState<Nothing>
+public sealed interface UiState<out Data> {
+    public data object Loading : UiState<Nothing>
 
-    data class Success<Data>(
+    public data class Success<Data>(
         val data: Data,
     ) : UiState<Data>
 
-    data class Error(
+    public data class Error(
         val cause: Throwable,
     ) : UiState<Nothing>
 }

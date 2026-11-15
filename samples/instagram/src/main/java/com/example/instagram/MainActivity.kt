@@ -57,7 +57,7 @@ class MainActivity : BaseActivity() {
                     Tab(Explore, "Explore", Icons.Default.Search),
                     Tab(Profile, "Profile", Icons.Default.AccountCircle),
                 ),
-            deepLink = deepLink.value,
+            deepLink = deepLink,
         ) { backStack ->
             entry<Feed> {
                 FeedScreen { backStack.add(PostDetail(it.id)) }

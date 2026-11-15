@@ -21,10 +21,10 @@ import androidx.compose.ui.unit.dp
  * state — lists use `ListScreen`'s `empty` slot.
  */
 @Composable
-fun Placeholder(
+public fun Placeholder(
     title: String,
-    message: String? = null,
     modifier: Modifier = Modifier,
+    message: String? = null,
 ) {
     Column(
         modifier =

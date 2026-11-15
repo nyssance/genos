@@ -5,6 +5,7 @@
 -->
 <resources>
     <string name="genos_back">返回</string>
+    <string name="genos_empty">空</string>
     <string name="genos_refresh">刷新</string>
     <string name="genos_retry">重试</string>
 </resources>

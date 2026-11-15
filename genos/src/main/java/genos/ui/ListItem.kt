@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 // surfaces and ListGroup's rounded stacks alike.
 
 @Composable
-fun ListItem(
+public fun ListItem(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
@@ -47,7 +47,7 @@ fun ListItem(
 }
 
 @Composable
-fun SelectableListItem(
+public fun SelectableListItem(
     title: String,
     selected: Boolean,
     onSelect: () -> Unit,
@@ -74,7 +74,7 @@ fun SelectableListItem(
 
 /** Settings row with a trailing switch; the whole row toggles. */
 @Composable
-fun SwitchListItem(
+public fun SwitchListItem(
     title: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
@@ -99,7 +99,7 @@ fun SwitchListItem(
 }
 
 @Composable
-fun CardListItem(
+public fun CardListItem(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,

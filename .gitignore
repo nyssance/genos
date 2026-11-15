@@ -3,6 +3,9 @@
 .gradle/
 build/
 
+# Kotlin 2 compiler session and error files
+.kotlin/
+
 # Local configuration file (sdk path, etc)
 local.properties
 

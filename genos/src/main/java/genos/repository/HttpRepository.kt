@@ -3,7 +3,7 @@
 
 package genos.repository
 
-class HttpRepository<Data>(
+internal class HttpRepository<Data>(
     private val request: suspend () -> Data,
 ) : IRepository<Data> {
     override suspend fun load(): Data = request()

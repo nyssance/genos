@@ -1,38 +1,19 @@
 // SPDX-FileCopyrightText: 2020-2026 NY <nyssance@icloud.com>
 // SPDX-License-Identifier: Apache-2.0
 
-import org.gradle.kotlin.dsl.support.serviceOf
-
 plugins {
-    alias(libs.plugins.android.library)
-    alias(libs.plugins.compose)
+    alias(libs.plugins.genos.android.library.compose)
     alias(libs.plugins.maven.publish)
+    alias(libs.plugins.serialization)
+    alias(libs.plugins.baselineprofile)
 }
 
 android {
     namespace = "com.nyssance.genos"
-    compileSdk = 37
-
-    defaultConfig {
-        minSdk = 34
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    buildFeatures.compose = true
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
 }
 
-// Robolectric's bytecode instrumentation (ASM) cannot read JDK 26 class files yet,
-// so unit tests run on a JDK 21 toolchain (auto-provisioned via foojay).
-tasks.withType<Test>().configureEach {
-    javaLauncher =
-        serviceOf<JavaToolchainService>().launcherFor {
-            languageVersion = JavaLanguageVersion.of(21)
-        }
+kotlin {
+    explicitApi()
 }
 
 dependencies {
@@ -70,11 +51,23 @@ dependencies {
     api(libs.retrofit)
     api(libs.retrofit.serialization)
     // Testing
+    testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.junit)
+    testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.paging.testing)
     testImplementation(libs.robolectric)
+    debugImplementation(libs.compose.ui.test.manifest)
+    androidTestImplementation(libs.compose.ui.test.junit4)
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.test.runner)
+    baselineProfile(project(":baselineprofile"))
+}
+
+baselineProfile {
+    filter {
+        include("genos.**")
+    }
 }
 
 mavenPublishing {

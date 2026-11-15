@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-fun WebScreen(
+public fun WebScreen(
     title: String,
     url: String,
     modifier: Modifier = Modifier,

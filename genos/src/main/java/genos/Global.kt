@@ -3,24 +3,24 @@
 
 package genos
 
-object Global {
+public object Global {
     @Volatile
-    var appScheme = "genos"
+    public var appScheme: String = "genos"
 
     @Volatile
-    var authHeader = "Authorization"
+    public var authHeader: String = "Authorization"
 
     @Volatile
-    var authPrefix = "Bearer"
+    public var authPrefix: String = "Bearer"
 
     @Volatile
-    var authToken = ""
+    public var authToken: String = ""
 
     @Volatile
-    var listStartPage = 1
+    public var listStartPage: Int = 1
 
     @Volatile
-    var listPageSize = 30
+    public var listPageSize: Int = 30
 
     /**
      * Invoked whenever any screen load hits a 401; show your sign-in UI here (Genos 2's showLoginUI).
@@ -28,5 +28,5 @@ object Global {
      * load ran on an IO thread (e.g. Paging).
      */
     @Volatile
-    var onUnauthorized: () -> Unit = {}
+    public var onUnauthorized: () -> Unit = {}
 }

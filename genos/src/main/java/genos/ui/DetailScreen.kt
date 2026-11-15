@@ -30,7 +30,7 @@ import com.nyssance.genos.R
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun <Data : Any> DetailScreen(
+public fun <Data : Any> DetailScreen(
     title: String,
     load: suspend () -> Data,
     modifier: Modifier = Modifier,

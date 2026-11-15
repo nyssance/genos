@@ -32,7 +32,7 @@ import com.nyssance.genos.R
 
 /** Fills the viewport and centers its content; the container for full-screen states. */
 @Composable
-fun Centered(content: @Composable () -> Unit) {
+public fun Centered(content: @Composable () -> Unit) {
     Column(
         modifier =
             Modifier
@@ -48,7 +48,7 @@ fun Centered(content: @Composable () -> Unit) {
 /** Full-screen loading state. */
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-fun Loading() {
+public fun Loading() {
     Centered {
         LoadingIndicator()
     }
@@ -56,7 +56,7 @@ fun Loading() {
 
 /** Full-screen error state with a retry action. */
 @Composable
-fun LoadError(
+public fun LoadError(
     cause: Throwable,
     retry: () -> Unit,
 ) {
@@ -73,7 +73,7 @@ fun LoadError(
 /** Append-phase loading row for lazy layouts. */
 @Composable
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-fun AppendLoading() {
+public fun AppendLoading() {
     Row(
         modifier =
             Modifier
@@ -87,7 +87,7 @@ fun AppendLoading() {
 
 /** Append-phase error row with a retry action for lazy layouts. */
 @Composable
-fun AppendError(
+public fun AppendError(
     cause: Throwable,
     retry: () -> Unit,
 ) {

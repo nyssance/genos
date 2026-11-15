@@ -3,6 +3,6 @@
 
 package genos.repository
 
-fun interface IRepository<Data> {
+internal fun interface IRepository<Data> {
     suspend fun load(): Data
 }

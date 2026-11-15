@@ -119,7 +119,7 @@ class MainActivity : BaseActivity() {
                 Tab(Home, "Home", Icons.Default.Home),
                 Tab(Me, "Me", Icons.Default.AccountCircle),
             ),
-            deepLink = intent.data?.let(Router::resolve),
+            deepLink = deepLink,
         ) { backStack ->
             entry<Home>(metadata = ListDetailSceneStrategy.listPane()) {
                 UserListScreen("Home") { backStack.add(UserDetail(it.username)) }

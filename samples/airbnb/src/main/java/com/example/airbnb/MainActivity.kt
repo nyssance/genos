@@ -67,7 +67,7 @@ class MainActivity : BaseActivity() {
                     Tab(Wishlists, "Wishlists", Icons.Default.Favorite),
                     Tab(Me, "Me", Icons.Default.AccountCircle),
                 ),
-            deepLink = deepLink.value,
+            deepLink = deepLink,
         ) { backStack ->
             entry<Explore>(
                 metadata =

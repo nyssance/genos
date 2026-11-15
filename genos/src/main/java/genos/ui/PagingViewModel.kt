@@ -13,7 +13,7 @@ import androidx.paging.PagingConfig
 import androidx.paging.cachedIn
 import genos.repository.PageSource
 
-class PagingViewModel<Item : Any>(
+internal class PagingViewModel<Item : Any>(
     pageSize: Int,
     load: suspend (page: Int) -> List<Item>,
 ) : ViewModel() {

@@ -12,7 +12,7 @@ import androidx.navigation3.ui.LocalNavAnimatedContentScope
 
 /** Provided by [GenosApp]; null outside of it. */
 @OptIn(ExperimentalSharedTransitionApi::class)
-val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
+internal val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
 
 /**
  * Marks this element as shared between navigation destinations: give the same [key]
@@ -21,7 +21,7 @@ val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { nu
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun Modifier.sharedElement(key: Any): Modifier {
+public fun Modifier.sharedElement(key: Any): Modifier {
     val sharedTransitionScope = LocalSharedTransitionScope.current ?: return this
     val animatedContentScope = LocalNavAnimatedContentScope.current
     return with(sharedTransitionScope) {

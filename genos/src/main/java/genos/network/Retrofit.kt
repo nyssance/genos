@@ -69,7 +69,7 @@ private val defaultJson = Json { ignoreUnknownKeys = true }
  * are only layered on top of it when [tokenProvider] or [onUnauthorizedRetry]
  * is passed explicitly.
  */
-fun retrofit(
+public fun retrofit(
     baseUrl: String,
     client: OkHttpClient? = null,
     json: Json = defaultJson,

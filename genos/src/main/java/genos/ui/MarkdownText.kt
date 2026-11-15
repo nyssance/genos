@@ -12,7 +12,7 @@ import com.mikepenz.markdown.m3.Markdown
 
 /** Markdown text — the text control of the AI era: M3 typography with syntax-highlighted code blocks by default. */
 @Composable
-fun MarkdownText(
+public fun MarkdownText(
     text: String,
     modifier: Modifier = Modifier,
 ) {

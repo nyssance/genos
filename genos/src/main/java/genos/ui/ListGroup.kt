@@ -15,10 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-class ListGroupScope internal constructor() {
+public class ListGroupScope internal constructor() {
     internal val items = mutableListOf<@Composable () -> Unit>()
 
-    fun item(content: @Composable () -> Unit) {
+    public fun item(content: @Composable () -> Unit) {
         items += content
     }
 }
@@ -31,7 +31,7 @@ class ListGroupScope internal constructor() {
  * [SelectableListItem].
  */
 @Composable
-fun ListGroup(
+public fun ListGroup(
     modifier: Modifier = Modifier,
     title: String? = null,
     builder: ListGroupScope.() -> Unit,

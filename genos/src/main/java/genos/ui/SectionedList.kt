@@ -15,14 +15,14 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 
 @Immutable
-data class ListSection<Item : Any>(
+public data class ListSection<Item : Any>(
     val title: String,
     val items: List<Item>,
 )
 
 @Composable
 @OptIn(ExperimentalFoundationApi::class)
-fun <Item : Any> SectionedList(
+public fun <Item : Any> SectionedList(
     sections: List<ListSection<Item>>,
     key: (Item) -> Any,
     modifier: Modifier = Modifier,

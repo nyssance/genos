@@ -36,17 +36,15 @@ fun WishlistsScreen(onOpenStay: (Stay) -> Unit) =
     Screen(title = "Wishlists") { padding ->
         val context = LocalContext.current
         val ids by remember { Wishlist.ids(context) }.collectAsState(initial = null)
-        when {
-            ids == null -> {
-                Unit
-            }
+        when (val savedIds = ids) {
+            null -> {}
 
-            ids.orEmpty().isEmpty() -> {
+            else if savedIds.isEmpty() -> {
                 Centered { Text("Stays you save appear here") }
             }
 
             else -> {
-                val sortedIds = ids.orEmpty().sorted()
+                val sortedIds = savedIds.sorted()
                 val viewModel =
                     rememberLoader(key = sortedIds.joinToString()) {
                         sortedIds.map { id -> Stays.byId(context, id) }

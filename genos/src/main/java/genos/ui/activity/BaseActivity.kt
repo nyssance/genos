@@ -14,18 +14,21 @@ import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import genos.Router
 import genos.ui.DeepLink
 
-abstract class BaseActivity : ComponentActivity() {
+public abstract class BaseActivity : ComponentActivity() {
     /**
      * Resolved deep link, updated on cold start and at runtime (onNewIntent, requires manifest
      * singleTop); pass straight to GenosApp's deepLink. Each intent becomes a one-shot [DeepLink]
      * event, so repeating the same link navigates again after the user popped the page.
      */
-    protected val deepLink = mutableStateOf<DeepLink?>(null)
+    protected var deepLink: DeepLink? by mutableStateOf(null)
+        private set
 
     @Composable
     protected abstract fun Content()
@@ -51,7 +54,7 @@ abstract class BaseActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             // Only a cold start consumes the launch intent; on recreation the link was already
             // handled and the restored back stack must not receive it again.
-            deepLink.value = intent.data?.let(Router::resolve)?.let(::DeepLink)
+            deepLink = intent.data?.let(Router::resolve)?.let(::DeepLink)
         }
         enableEdgeToEdge()
         setContent {
@@ -63,6 +66,6 @@ abstract class BaseActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        deepLink.value = intent.data?.let(Router::resolve)?.let(::DeepLink)
+        deepLink = intent.data?.let(Router::resolve)?.let(::DeepLink)
     }
 }

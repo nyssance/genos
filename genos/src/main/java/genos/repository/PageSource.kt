@@ -12,7 +12,7 @@ import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 
 /** Generic page-number PagingSource: a REST list endpoint only provides `(page) -> List<Item>`. */
-class PageSource<Item : Any>(
+internal class PageSource<Item : Any>(
     private val load: suspend (page: Int) -> List<Item>,
 ) : PagingSource<Int, Item>() {
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Item> {

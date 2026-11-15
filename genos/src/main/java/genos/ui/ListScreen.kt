@@ -41,7 +41,7 @@ import com.nyssance.genos.R
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun <Item : Any> ListScreen(
+public fun <Item : Any> ListScreen(
     title: String,
     load: suspend (page: Int) -> List<Item>,
     key: (Item) -> Any,
@@ -103,39 +103,35 @@ fun <Item : Any> ListScreen(
                     LoadError(refresh.error, items::retry)
                 }
 
-                is LoadState.NotLoading -> {
-                    when {
-                        items.itemCount == 0 -> {
-                            Centered { empty() }
-                        }
+                is LoadState.NotLoading if items.itemCount == 0 -> {
+                    Centered { empty() }
+                }
 
-                        else -> {
-                            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                                items(
-                                    count = items.itemCount,
-                                    // itemKey peeks without triggering page loads and falls back to the index.
-                                    key = items.itemKey(key),
-                                ) { index ->
-                                    items[index]?.let { value ->
-                                        Box(
-                                            modifier =
-                                                Modifier
-                                                    .fillMaxWidth()
-                                                    .clickable { onOpenItem(value) },
-                                        ) {
-                                            itemContent(value)
-                                        }
-                                    }
-                                    if (index < items.itemCount - 1) {
-                                        HorizontalDivider()
-                                    }
-                                }
-                                when (val append = items.loadState.append) {
-                                    LoadState.Loading -> item { AppendLoading() }
-                                    is LoadState.Error -> item { AppendError(append.error, items::retry) }
-                                    is LoadState.NotLoading -> Unit
+                is LoadState.NotLoading -> {
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        items(
+                            count = items.itemCount,
+                            // itemKey peeks without triggering page loads and falls back to the index.
+                            key = items.itemKey(key),
+                        ) { index ->
+                            items[index]?.let { value ->
+                                Box(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxWidth()
+                                            .clickable { onOpenItem(value) },
+                                ) {
+                                    itemContent(value)
                                 }
                             }
+                            if (index < items.itemCount - 1) {
+                                HorizontalDivider()
+                            }
+                        }
+                        when (val append = items.loadState.append) {
+                            LoadState.Loading -> item { AppendLoading() }
+                            is LoadState.Error -> item { AppendError(append.error, items::retry) }
+                            is LoadState.NotLoading -> Unit
                         }
                     }
                 }

@@ -15,7 +15,7 @@ import genos.repository.HttpRepository
 // Pass a key only when one screen holds several data sets of the same type.
 
 @Composable
-fun <Item : Any> rememberPagingItems(
+public fun <Item : Any> rememberPagingItems(
     key: String? = null,
     pageSize: Int = Global.listPageSize,
     load: suspend (page: Int) -> List<Item>,
@@ -29,7 +29,7 @@ fun <Item : Any> rememberPagingItems(
 }
 
 @Composable
-fun <Data : Any> rememberLoader(
+public fun <Data : Any> rememberLoader(
     key: String? = null,
     load: suspend () -> Data,
 ): BaseViewModel<Data> =
