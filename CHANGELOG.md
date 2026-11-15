@@ -6,6 +6,8 @@ All notable changes to Genos are documented in this file. The format follows
 
 ## [Unreleased]
 
+## [3.0.0-alpha07] - 2026-11-16
+
 ### Added
 
 - The AAR ships a Baseline Profile for Genos (`genos/src/main/generated/baselineProfiles`),
