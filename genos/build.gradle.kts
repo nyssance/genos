@@ -78,7 +78,7 @@ mavenPublishing {
     if (providers.gradleProperty("signingInMemoryKey").isPresent) {
         signAllPublications()
     }
-    coordinates("io.github.nyssance", "genos", "3.0.0-alpha08")
+    coordinates("io.github.nyssance", "genos", "3.0.0-alpha09")
     pom {
         name = "Genos"
         description = "A high-level Android application framework."
