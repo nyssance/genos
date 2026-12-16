@@ -11,7 +11,8 @@ All notable changes to Genos are documented in this file. The format follows
 ### Changed
 
 - **Breaking:** compiles against Android API 37.2 (`compileSdk` 37 with `minorApiLevel = 2`);
-  the new Compose and Coil releases require consumers to compile against 37.1 or later.
+  consumers must compile against 37.2 or later as well (the new Compose and Coil releases
+  already require 37.1).
 - Kotlin 2.5.0 and Material 3 1.5.0 (both stable, up from the release candidates), Compose
   BOM 2026.12.00, Coil 3.7.0, Lifecycle 2.11.1, Navigation 3 1.2.2, AGP 9.5.3, Gradle 9.9.4.
 - Dropped the opt-ins the new releases no longer need: `ExperimentalMaterial3Api` (top app
