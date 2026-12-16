@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
@@ -25,7 +24,6 @@ import com.nyssance.genos.R
  * pattern), optional back button and system bar insets. Wrap custom screens in it so
  * content stays below the status bar.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 public fun Screen(
     title: String,

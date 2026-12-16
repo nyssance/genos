@@ -20,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -62,7 +61,6 @@ import kotlinx.coroutines.launch
 private val CATEGORIES = listOf("Cabins", "Beach", "City", "Countryside", "Trending")
 
 /** The explore page: search, category chips and listing cards, Airbnb-style. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ExploreScreen(onOpenStay: (Stay) -> Unit) =
     Screen(title = "Explore") { padding ->

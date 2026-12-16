@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -28,7 +27,6 @@ import com.nyssance.genos.R
  * A REST detail screen is one endpoint plus blanks: `load` (endpoint) and `content`
  * (rendering). Loading, error retry and refresh are handled by the framework.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 public fun <Data : Any> DetailScreen(
     title: String,

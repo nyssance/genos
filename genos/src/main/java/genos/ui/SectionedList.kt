@@ -3,7 +3,6 @@
 
 package genos.ui
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,7 +20,6 @@ public data class ListSection<Item : Any>(
 )
 
 @Composable
-@OptIn(ExperimentalFoundationApi::class)
 public fun <Item : Any> SectionedList(
     sections: List<ListSection<Item>>,
     key: (Item) -> Any,

@@ -3,7 +3,6 @@
 
 package genos.ui
 
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -122,7 +121,7 @@ private fun DeepLinkEffect(
     }
 }
 
-@OptIn(ExperimentalMaterial3AdaptiveApi::class, ExperimentalSharedTransitionApi::class)
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 private fun GenosNavDisplay(
     backStack: NavBackStack<NavKey>,

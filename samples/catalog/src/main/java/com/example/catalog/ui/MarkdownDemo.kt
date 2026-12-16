@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import genos.ui.MarkdownText
 import genos.ui.Screen
 
-private val SAMPLE =
+private const val SAMPLE =
     """
     # MarkdownText
 

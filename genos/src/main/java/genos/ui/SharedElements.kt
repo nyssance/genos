@@ -3,7 +3,6 @@
 
 package genos.ui
 
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
@@ -11,7 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 
 /** Provided by [GenosApp]; null outside of it. */
-@OptIn(ExperimentalSharedTransitionApi::class)
 internal val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
 
 /**
@@ -19,7 +17,6 @@ internal val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionSco
  * to an element in the list entry and one in the detail entry and it flies between
  * them during the transition. Use inside GenosApp entries; a no-op elsewhere.
  */
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 public fun Modifier.sharedElement(key: Any): Modifier {
     val sharedTransitionScope = LocalSharedTransitionScope.current ?: return this
